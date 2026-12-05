@@ -4,6 +4,7 @@ import {
   ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
 import { countBy, lookupRating, normTitle, type RatingInfo, type Title, type WeeklyChart } from "./lib/titles";
+import { useUrlState } from "./lib/url";
 
 export interface BingedExtras {
   updated: string;
@@ -206,10 +207,10 @@ function BarChartBox({ data }: { data: { name: string; value: number }[] }) {
 type SortKey = "title" | "type" | "iso" | "platform" | "weeks" | "bestRank";
 
 export function TitlesTable({ titles, charts }: { titles: Title[]; charts: WeeklyChart[] }) {
-  const [q, setQ] = useState("");
+  const [q, setQ] = useUrlState("q", "");
   const [selected, setSelected] = useState<Title | null>(null);
-  const [platform, setPlatform] = useState("");
-  const [type, setType] = useState("");
+  const [platform, setPlatform] = useUrlState("platform", "");
+  const [type, setType] = useUrlState("type", "");
   const [sortKey, setSortKey] = useState<SortKey>("iso");
   const [asc, setAsc] = useState(true);
 
@@ -500,11 +501,26 @@ export function WeeklyChartsView({ charts, titles }: { charts: WeeklyChart[]; ti
     return (title: string) => m.get(normTitle(title)) ?? "Not listed";
   }, [titles]);
   const ordered = [...charts].sort((a, b) => b.date.localeCompare(a.date));
-  const [date, setDate] = useState(ordered[0]?.date ?? "");
+  const [date, setDate] = useUrlState("date", ordered[0]?.date ?? "");
+  const [cmp, setCmp] = useUrlState("cmp", "");
   const idx = Math.max(0, ordered.findIndex((c) => c.date === date));
   const chart = ordered[idx] ?? ordered[0];
   const prev = ordered[idx + 1];
   const earlier = ordered.slice(idx + 1);
+
+  const compared = ordered.find((c) => c.date === cmp && c.date !== chart?.date);
+  const compareRows = (() => {
+    if (!chart || !compared) return [];
+    const rows = new Map<string, { title: string; a?: number; b?: number }>();
+    for (const e of chart.entries) rows.set(normTitle(e.title), { title: e.title, a: e.rank });
+    for (const e of compared.entries) {
+      const k = normTitle(e.title);
+      const cur = rows.get(k);
+      if (cur) cur.b = e.rank;
+      else rows.set(k, { title: e.title, b: e.rank });
+    }
+    return [...rows.values()].sort((x, y) => (x.a ?? 99) - (y.a ?? 99) || (x.b ?? 99) - (y.b ?? 99));
+  })();
 
   const movement = (title: string, rank: number): { label: string; cls: string } => {
     const key = normTitle(title);
@@ -525,6 +541,10 @@ export function WeeklyChartsView({ charts, titles }: { charts: WeeklyChart[]; ti
       <div className="controls">
         <select value={chart?.date} onChange={(e) => setDate(e.target.value)}>
           {ordered.map((c) => <option key={c.date} value={c.date}>{c.date}</option>)}
+        </select>
+        <select value={cmp} onChange={(e) => setCmp(e.target.value)}>
+          <option value="">Compare with: none</option>
+          {ordered.filter((c) => c.date !== chart?.date).map((c) => <option key={c.date} value={c.date}>{c.date}</option>)}
         </select>
         {chart && (
           <button className="btn" onClick={() => downloadCSV(`binged-chart-${chart.date}.csv`, [
@@ -552,13 +572,31 @@ export function WeeklyChartsView({ charts, titles }: { charts: WeeklyChart[]; ti
         </div>
       )}
       {!prev && chart && <p className="note">Movement starts from the second chart.</p>}
+      {compared && (
+        <div className="table-wrap compare">
+          <h3>{chart?.date} vs {compared.date}</h3>
+          <table>
+            <thead><tr><th>Title</th><th>{chart?.date}</th><th>{compared.date}</th><th>Status</th></tr></thead>
+            <tbody>
+              {compareRows.map((r) => (
+                <tr key={r.title}>
+                  <td>{r.title}</td>
+                  <td>{r.a ?? "—"}</td>
+                  <td>{r.b ?? "—"}</td>
+                  <td>{r.a && r.b ? "On both" : r.a ? `Only on ${chart?.date}` : `Only on ${compared.date}`}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   );
 }
 
 // ---------- Search across charts and India OTT lists ----------
 export function SearchView({ titles, india }: { titles: Title[]; india: IndiaData | null }) {
-  const [q, setQ] = useState("");
+  const [q, setQ] = useUrlState("sq", "");
   const needle = q.trim().toLowerCase();
   const matchedTitles = needle.length < 2 ? [] : titles.filter((t) => t.title.toLowerCase().includes(needle)).slice(0, 50);
   const indiaRows = needle.length < 2 || !india

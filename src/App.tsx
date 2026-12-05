@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { buildTitles, type WeeklyChart } from "./lib/titles";
+import { useUrlState } from "./lib/url";
 import {
   Dashboard, DigestView, IndiaView, MoviesByMonth, SearchView, TitlesTable, TrendingView, UpcomingView, WeeklyChartsView,
   type BingedExtras, type CinemaData, type IndiaData, type UpcomingData, CinemasView,
@@ -31,7 +32,7 @@ export default function App() {
   const [charts, setCharts] = useState<WeeklyChart[] | null>(null);
   const [meta, setMeta] = useState<Meta | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [tab, setTab] = useState<Tab>("dashboard");
+  const [tab, setTab] = useUrlState<Tab>("tab", "dashboard");
   const [india, setIndia] = useState<IndiaData | null>(null);
   const [languages, setLanguages] = useState<Record<string, string[]>>({});
   const [languagesUpdated, setLanguagesUpdated] = useState<string | null>(null);
@@ -104,6 +105,7 @@ export default function App() {
           Platforms are inferred from logos. Languages come from Binged title pages where listed; ratings are not listed on Binged.
         </p>
         <nav>
+          <button className="btn copy-link" onClick={() => navigator.clipboard?.writeText(window.location.href)}>Copy link</button>
           {TABS.map((t) => (
             <button
               key={t.id}
