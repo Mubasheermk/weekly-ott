@@ -97,7 +97,7 @@ export default function App() {
         {tab === "dashboard" && <Dashboard charts={charts} titles={titles} india={india} languagesUpdated={languagesUpdated} />}
         {tab === "titles" && <TitlesTable titles={titles} charts={charts} />}
         {tab === "movies" && <MoviesByMonth titles={titles} />}
-        {tab === "charts" && <WeeklyChartsView charts={charts} />}
+        {tab === "charts" && <WeeklyChartsView charts={charts} titles={titles} />}
         {tab === "upcoming" &&
           (upcoming ? <UpcomingView upcoming={upcoming} /> : <div className="status">Upcoming data not available.</div>)}
         {tab === "digest" && <DigestView charts={charts} upcoming={upcoming} />}

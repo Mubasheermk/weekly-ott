@@ -420,7 +420,12 @@ function RankHistory({ title, charts }: { title: string; charts: WeeklyChart[] }
 }
 
 // ---------- Weekly charts ----------
-export function WeeklyChartsView({ charts }: { charts: WeeklyChart[] }) {
+export function WeeklyChartsView({ charts, titles }: { charts: WeeklyChart[]; titles: Title[] }) {
+  const langOf = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const t of titles) m.set(normTitle(t.title), t.languages.length ? t.languages.join(", ") : "Not listed");
+    return (title: string) => m.get(normTitle(title)) ?? "Not listed";
+  }, [titles]);
   const ordered = [...charts].sort((a, b) => b.date.localeCompare(a.date));
   const [date, setDate] = useState(ordered[0]?.date ?? "");
   const idx = Math.max(0, ordered.findIndex((c) => c.date === date));
@@ -450,21 +455,21 @@ export function WeeklyChartsView({ charts }: { charts: WeeklyChart[] }) {
         </select>
         {chart && (
           <button className="btn" onClick={() => downloadCSV(`binged-chart-${chart.date}.csv`, [
-            ["Rank", "Title", "Released", "Platform", "Movement"],
-            ...chart.entries.map((e) => [e.rank, e.title, e.release, e.platform, movement(e.title, e.rank).label]),
+            ["Rank", "Title", "Language", "Released", "Platform", "Movement"],
+            ...chart.entries.map((e) => [e.rank, e.title, langOf(e.title), e.release, e.platform, movement(e.title, e.rank).label]),
           ])}>Export CSV</button>
         )}
       </div>
       {chart && (
         <div className="table-wrap">
           <table>
-            <thead><tr><th>Rank</th><th>Title</th><th>Released</th><th>Platform</th><th>Movement</th></tr></thead>
+            <thead><tr><th>Rank</th><th>Title</th><th>Language</th><th>Released</th><th>Platform</th><th>Movement</th></tr></thead>
             <tbody>
               {chart.entries.map((e) => {
                 const m = movement(e.title, e.rank);
                 return (
                   <tr key={`${e.rank}-${e.title}`}>
-                    <td>{e.rank}</td><td>{e.title}</td><td>{e.release}</td><td>{e.platform}</td>
+                    <td>{e.rank}</td><td>{e.title}</td><td>{langOf(e.title)}</td><td>{e.release}</td><td>{e.platform}</td>
                     <td><span className={`move ${m.cls}`}>{m.label}</span></td>
                   </tr>
                 );
