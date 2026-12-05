@@ -1,0 +1,83 @@
+:root {
+  --pink: #ff4d8d; --orange: #ff8a3d; --yellow: #ffc83d; --green: #2ecc71;
+  --teal: #1abc9c; --blue: #3b82f6; --purple: #8b5cf6; --ink: #1e1b3a;
+  --muted: #6b6896;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(135deg, #fff1f7 0%, #f1f6ff 50%, #f2fff8 100%);
+  min-height: 100vh;
+}
+header {
+  padding: 32px 32px 0;
+  background: linear-gradient(120deg, var(--pink), var(--purple) 45%, var(--blue) 75%, var(--teal));
+  color: #fff;
+  box-shadow: 0 6px 24px rgba(139, 92, 246, 0.35);
+}
+header h1 { margin: 0 0 6px; font-size: 30px; }
+header p { margin: 0 0 18px; opacity: 0.92; max-width: 900px; }
+nav { display: flex; flex-wrap: wrap; gap: 6px; }
+nav button {
+  border: none; cursor: pointer; padding: 10px 18px; border-radius: 12px 12px 0 0;
+  background: rgba(255, 255, 255, 0.18); color: #fff; font-size: 14px; font-weight: 600;
+}
+nav button.active { background: #fff; color: var(--purple); }
+main { padding: 24px 28px 40px; max-width: 1400px; margin: 0 auto; }
+.status { padding: 60px; text-align: center; font-size: 18px; color: var(--muted); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.kpi { border-radius: 18px; padding: 18px 20px; color: #fff; box-shadow: 0 8px 20px rgba(30, 27, 58, 0.12); }
+.kpi span { display: block; font-size: 13px; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.6px; }
+.kpi strong { display: block; font-size: 34px; margin-top: 6px; }
+.k1 { background: linear-gradient(135deg, #ff4d8d, #ff8a3d); }
+.k2 { background: linear-gradient(135deg, #3b82f6, #8b5cf6); }
+.k3 { background: linear-gradient(135deg, #1abc9c, #2ecc71); }
+.k4 { background: linear-gradient(135deg, #ffc83d, #ff8a3d); }
+.k5 { background: linear-gradient(135deg, #8b5cf6, #ff4d8d); }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; margin-bottom: 18px; }
+.card {
+  background: rgba(255, 255, 255, 0.94); border-radius: 18px; padding: 18px 20px;
+  box-shadow: 0 8px 20px rgba(30, 27, 58, 0.08); border-top: 5px solid var(--pink);
+  margin-bottom: 18px;
+}
+.card h2 { margin: 0 0 12px; font-size: 17px; }
+.span-4 { grid-column: span 4; }
+.span-6 { grid-column: span 6; }
+.span-8 { grid-column: span 8; }
+.span-12 { grid-column: span 12; }
+@media (max-width: 960px) { .span-4, .span-6, .span-8 { grid-column: span 12; } }
+ol.top { margin: 0; padding: 0; list-style: none; counter-reset: r; }
+ol.top li {
+  counter-increment: r; display: flex; align-items: center; gap: 10px; padding: 8px 0;
+  border-bottom: 1px dashed #e3def5; font-size: 14px; flex-wrap: wrap;
+}
+ol.top li::before {
+  content: counter(r); min-width: 28px; height: 28px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 13px;
+  background: linear-gradient(135deg, var(--pink), var(--orange));
+}
+ol.top li .name { flex: 1; font-weight: 600; }
+.pill { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: #eef2ff; color: #4338ca; white-space: nowrap; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; align-items: center; }
+.controls input, .controls select {
+  padding: 9px 12px; border-radius: 12px; border: 1px solid #d8d3f0; font-size: 14px; background: #fff;
+}
+.controls input { flex: 1; min-width: 220px; }
+.count { color: var(--muted); font-size: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th {
+  text-align: left; padding: 10px 8px; color: #fff; position: sticky; top: 0; cursor: pointer; user-select: none;
+  background: linear-gradient(90deg, var(--pink), var(--purple));
+}
+td { padding: 9px 8px; border-bottom: 1px solid #efeaff; }
+tbody tr:nth-child(even) { background: #faf8ff; }
+tbody tr:hover { background: #fff0f7; }
+.table-wrap { max-height: 520px; overflow: auto; border-radius: 12px; }
+.tag { font-size: 12px; padding: 2px 8px; border-radius: 8px; color: #fff; }
+.tag.series { background: var(--purple); }
+.tag.movie { background: var(--teal); }
+.note { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+.month-card h2 { display: flex; align-items: center; gap: 10px; }
+footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 0 28px; }

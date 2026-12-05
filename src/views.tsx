@@ -1,0 +1,275 @@
+import { useMemo, useState, type ReactNode } from "react";
+import {
+  Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart,
+  ResponsiveContainer, Tooltip, XAxis, YAxis,
+} from "recharts";
+import { countBy, type Title, type WeeklyChart } from "./lib/titles";
+
+export const COLORS = [
+  "#ff4d8d", "#ff8a3d", "#ffc83d", "#2ecc71", "#1abc9c", "#3b82f6",
+  "#8b5cf6", "#e84393", "#00b894", "#fd79a8", "#0984e3", "#fdcb6e",
+];
+const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+function monthLabel(ym: string): string {
+  const [y, m] = ym.split("-");
+  return new Date(Date.UTC(Number(y), Number(m) - 1, 1)).toLocaleString("en-US", {
+    month: "long", year: "numeric", timeZone: "UTC",
+  });
+}
+
+function toBars(obj: Record<string, number>, order?: string[]) {
+  const keys = order ?? Object.keys(obj).sort();
+  return keys.filter((k) => obj[k] !== undefined).map((k) => ({ name: k, value: obj[k] }));
+}
+
+// ---------- Dashboard ----------
+export function Dashboard({ charts, titles }: { charts: WeeklyChart[]; titles: Title[] }) {
+  const movies = titles.filter((t) => !t.isSeries).length;
+  const platformCounts: Record<string, number> = {};
+  for (const t of titles) for (const p of t.platforms) platformCounts[p] = (platformCounts[p] ?? 0) + 1;
+  const platforms = toBars(platformCounts).sort((a, b) => b.value - a.value);
+  const months = toBars(countBy(titles, (t) => t.month));
+  const days = toBars(countBy(titles, (t) => t.day), DAYS);
+  const top = [...titles]
+    .sort((a, b) => b.weeks - a.weeks || a.bestRank - b.bestRank || a.title.localeCompare(b.title))
+    .slice(0, 10);
+
+  return (
+    <>
+      <section className="kpis">
+        <Kpi cls="k1" label="Weekly charts" value={charts.length} />
+        <Kpi cls="k2" label="Unique titles" value={titles.length} />
+        <Kpi cls="k3" label="Movies (not series-flagged)" value={movies} />
+        <Kpi cls="k4" label="Series (from title)" value={titles.length - movies} />
+        <Kpi cls="k5" label="Platforms" value={platforms.length} />
+      </section>
+      <section className="grid">
+        <Card span={4} accent="#3b82f6" title="Titles by platform">
+          <ResponsiveContainer width="100%" height={280}>
+            <PieChart>
+              <Pie data={platforms} dataKey="value" nameKey="name" innerRadius={55} outerRadius={100} paddingAngle={2}>
+                {platforms.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
+              </Pie>
+              <Tooltip />
+              <Legend verticalAlign="bottom" height={60} iconSize={10} wrapperStyle={{ fontSize: 12 }} />
+            </PieChart>
+          </ResponsiveContainer>
+        </Card>
+        <Card span={8} accent="#2ecc71" title="Releases by month">
+          <BarChartBox data={months} />
+        </Card>
+        <Card span={6} accent="#ff8a3d" title="Releases by day of week">
+          <BarChartBox data={days} />
+        </Card>
+        <Card span={6} accent="#ffc83d" title="Most-charted titles">
+          <ol className="top">
+            {top.map((t) => (
+              <li key={t.key}>
+                <span className="name">{t.title}</span>
+                <span className="pill">{t.weeks} wk{t.weeks > 1 ? "s" : ""}</span>
+                <span className="pill">#{t.bestRank} best</span>
+              </li>
+            ))}
+          </ol>
+        </Card>
+      </section>
+    </>
+  );
+}
+
+function Kpi({ cls, label, value }: { cls: string; label: string; value: number }) {
+  return (
+    <div className={`kpi ${cls}`}>
+      <span>{label}</span>
+      <strong>{value}</strong>
+    </div>
+  );
+}
+
+function Card({ span, accent, title, children }: {
+  span: number; accent: string; title: string; children: ReactNode;
+}) {
+  return (
+    <div className={`card span-${span}`} style={{ borderTopColor: accent }}>
+      <h2>{title}</h2>
+      {children}
+    </div>
+  );
+}
+
+function BarChartBox({ data }: { data: { name: string; value: number }[] }) {
+  return (
+    <ResponsiveContainer width="100%" height={280}>
+      <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+        <CartesianGrid strokeDasharray="3 3" stroke="#eee8fb" />
+        <XAxis dataKey="name" tick={{ fontSize: 12 }} />
+        <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
+        <Tooltip />
+        <Bar dataKey="value" name="Titles" radius={[8, 8, 0, 0]}>
+          {data.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
+        </Bar>
+      </BarChart>
+    </ResponsiveContainer>
+  );
+}
+
+// ---------- All titles (sortable, filterable) ----------
+type SortKey = "title" | "type" | "iso" | "platform" | "weeks" | "bestRank";
+
+export function TitlesTable({ titles }: { titles: Title[] }) {
+  const [q, setQ] = useState("");
+  const [platform, setPlatform] = useState("");
+  const [type, setType] = useState("");
+  const [sortKey, setSortKey] = useState<SortKey>("iso");
+  const [asc, setAsc] = useState(true);
+
+  const platformOptions = useMemo(
+    () => [...new Set(titles.flatMap((t) => t.platforms))].sort(),
+    [titles],
+  );
+
+  const rows = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    const filtered = titles.filter(
+      (t) =>
+        (!needle || t.title.toLowerCase().includes(needle)) &&
+        (!platform || t.platforms.includes(platform)) &&
+        (!type || (type === "series" ? t.isSeries : !t.isSeries)),
+    );
+    const value = (t: Title): string | number => {
+      switch (sortKey) {
+        case "title": return t.title.toLowerCase();
+        case "type": return t.isSeries ? "series" : "movie";
+        case "iso": return t.iso ?? "9999";
+        case "platform": return t.platforms.join(",");
+        case "weeks": return t.weeks;
+        case "bestRank": return t.bestRank;
+      }
+    };
+    return filtered.sort((a, b) => {
+      const va = value(a), vb = value(b);
+      const cmp = va < vb ? -1 : va > vb ? 1 : 0;
+      return asc ? cmp : -cmp;
+    });
+  }, [titles, q, platform, type, sortKey, asc]);
+
+  const sortBy = (k: SortKey) => {
+    if (k === sortKey) setAsc(!asc);
+    else { setSortKey(k); setAsc(true); }
+  };
+  const arrow = (k: SortKey) => (k === sortKey ? (asc ? " ▲" : " ▼") : "");
+
+  return (
+    <div className="card">
+      <div className="controls">
+        <input type="search" placeholder="Search titles…" value={q} onChange={(e) => setQ(e.target.value)} />
+        <select value={platform} onChange={(e) => setPlatform(e.target.value)}>
+          <option value="">All platforms</option>
+          {platformOptions.map((p) => <option key={p} value={p}>{p}</option>)}
+        </select>
+        <select value={type} onChange={(e) => setType(e.target.value)}>
+          <option value="">Movies and series</option>
+          <option value="movie">Movies (not flagged)</option>
+          <option value="series">Series (from title)</option>
+        </select>
+        <span className="count">{rows.length} of {titles.length}</span>
+      </div>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th onClick={() => sortBy("title")}>Title{arrow("title")}</th>
+              <th onClick={() => sortBy("type")}>Type{arrow("type")}</th>
+              <th onClick={() => sortBy("iso")}>Released{arrow("iso")}</th>
+              <th>Day</th>
+              <th onClick={() => sortBy("platform")}>Platform{arrow("platform")}</th>
+              <th onClick={() => sortBy("weeks")}>Weeks{arrow("weeks")}</th>
+              <th onClick={() => sortBy("bestRank")}>Best rank{arrow("bestRank")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((t) => (
+              <tr key={t.key}>
+                <td>{t.title}</td>
+                <td><span className={`tag ${t.isSeries ? "series" : "movie"}`}>{t.isSeries ? "Series" : "Movie"}</span></td>
+                <td>{t.release}</td>
+                <td>{t.day ?? "—"}</td>
+                <td>{t.platforms.join(" / ")}</td>
+                <td>{t.weeks}</td>
+                <td>{t.bestRank}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+// ---------- Movies grouped by release month ----------
+export function MoviesByMonth({ titles }: { titles: Title[] }) {
+  const movies = titles.filter((t) => !t.isSeries);
+  const groups = new Map<string, Title[]>();
+  for (const t of movies) {
+    const key = t.month ? monthLabel(t.month) : "Date not listed";
+    groups.set(key, [...(groups.get(key) ?? []), t]);
+  }
+  return (
+    <>
+      <p className="note">
+        Titles without a season or part marker. Some TV series with no marker in the title will appear here too.
+      </p>
+      {[...groups.entries()].map(([label, items]) => (
+        <div className="card month-card" key={label}>
+          <h2>{label} <span className="pill">{items.length} titles</span></h2>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Title</th><th>Released</th><th>Day</th><th>Platform</th><th>Weeks</th><th>Best rank</th></tr>
+              </thead>
+              <tbody>
+                {items.map((t) => (
+                  <tr key={t.key}>
+                    <td>{t.title}</td><td>{t.release}</td><td>{t.day ?? "—"}</td>
+                    <td>{t.platforms.join(" / ")}</td><td>{t.weeks}</td><td>{t.bestRank}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
+    </>
+  );
+}
+
+// ---------- Weekly charts ----------
+export function WeeklyChartsView({ charts }: { charts: WeeklyChart[] }) {
+  const ordered = [...charts].sort((a, b) => b.date.localeCompare(a.date));
+  const [date, setDate] = useState(ordered[0]?.date ?? "");
+  const chart = ordered.find((c) => c.date === date) ?? ordered[0];
+  return (
+    <div className="card">
+      <div className="controls">
+        <select value={chart?.date} onChange={(e) => setDate(e.target.value)}>
+          {ordered.map((c) => <option key={c.date} value={c.date}>{c.date}</option>)}
+        </select>
+      </div>
+      {chart && (
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Rank</th><th>Title</th><th>Released</th><th>Platform</th></tr></thead>
+            <tbody>
+              {chart.entries.map((e) => (
+                <tr key={`${e.rank}-${e.title}`}>
+                  <td>{e.rank}</td><td>{e.title}</td><td>{e.release}</td><td>{e.platform}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
