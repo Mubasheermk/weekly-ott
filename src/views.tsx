@@ -746,6 +746,9 @@ export function CinemasView({ cinemas }: { cinemas: CinemaData }) {
                   {f.director && <div className="muted">Director: {f.director}</div>}
                   {f.cast && <div className="muted">Cast: {f.cast}</div>}
                   {f.note && <div>{f.note}</div>}
+                  <div>
+                    <a href="https://in.bookmyshow.com/" target="_blank" rel="noreferrer">Find showtimes for “{f.title}” on BookMyShow</a>
+                  </div>
                 </li>
               ))}
             </ul>
