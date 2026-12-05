@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { buildTitles, type WeeklyChart } from "./lib/titles";
-import { Dashboard, IndiaView, MoviesByMonth, TitlesTable, WeeklyChartsView, type IndiaData } from "./views";
+import { Dashboard, IndiaView, MoviesByMonth, SearchView, TitlesTable, WeeklyChartsView, type IndiaData } from "./views";
 
 interface Meta {
   lastChecked: string;
@@ -8,13 +8,14 @@ interface Meta {
   chartCount: number;
 }
 
-type Tab = "dashboard" | "titles" | "movies" | "charts" | "india";
+type Tab = "dashboard" | "titles" | "movies" | "charts" | "india" | "search";
 const TABS: { id: Tab; label: string }[] = [
   { id: "dashboard", label: "Dashboard" },
   { id: "titles", label: "All titles" },
   { id: "movies", label: "Movies by month" },
   { id: "charts", label: "Weekly charts" },
   { id: "india", label: "India OTT" },
+  { id: "search", label: "Search" },
 ];
 
 const BASE = import.meta.env.BASE_URL;
@@ -26,6 +27,7 @@ export default function App() {
   const [tab, setTab] = useState<Tab>("dashboard");
   const [india, setIndia] = useState<IndiaData | null>(null);
   const [languages, setLanguages] = useState<Record<string, string[]>>({});
+  const [languagesUpdated, setLanguagesUpdated] = useState<string | null>(null);
 
   useEffect(() => {
     Promise.all([
@@ -45,7 +47,10 @@ export default function App() {
       .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
     fetch(`${BASE}data/languages.json`)
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => setLanguages(d?.titles ?? {}))
+      .then((d) => {
+        setLanguages(d?.titles ?? {});
+        setLanguagesUpdated(d?.updated ?? null);
+      })
       .catch(() => setLanguages({}));
     fetch(`${BASE}data/india-ott.json`)
       .then((r) => (r.ok ? (r.json() as Promise<IndiaData>) : null))
@@ -64,7 +69,7 @@ export default function App() {
         <h1>Weekly OTT · 2026</h1>
         <p>
           Binged Top 10 Picks, weekly charts from {charts[0]?.date} to {meta?.latestChart ?? charts[charts.length - 1]?.date}.
-          Platforms are inferred from logos. Language and rating are not listed on Binged.
+          Platforms are inferred from logos. Languages come from Binged title pages where listed; ratings are not listed on Binged.
         </p>
         <nav>
           {TABS.map((t) => (
@@ -79,10 +84,11 @@ export default function App() {
         </nav>
       </header>
       <main>
-        {tab === "dashboard" && <Dashboard charts={charts} titles={titles} />}
+        {tab === "dashboard" && <Dashboard charts={charts} titles={titles} india={india} languagesUpdated={languagesUpdated} />}
         {tab === "titles" && <TitlesTable titles={titles} charts={charts} />}
         {tab === "movies" && <MoviesByMonth titles={titles} />}
         {tab === "charts" && <WeeklyChartsView charts={charts} />}
+        {tab === "search" && <SearchView titles={titles} india={india} />}
         {tab === "india" &&
           (india ? <IndiaView india={india} titles={titles} /> : <div className="status">India OTT data not available.</div>)}
       </main>

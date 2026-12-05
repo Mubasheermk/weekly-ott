@@ -35,7 +35,29 @@ function toBars(obj: Record<string, number>, order?: string[]) {
 }
 
 // ---------- Dashboard ----------
-export function Dashboard({ charts, titles }: { charts: WeeklyChart[]; titles: Title[] }) {
+function daysSince(iso: string): number {
+  return Math.floor((Date.now() - Date.parse(`${iso}T00:00:00Z`)) / 86400000);
+}
+
+function Freshness({ label, date, stale }: { label: string; date: string; stale: boolean }) {
+  const days = daysSince(date);
+  return (
+    <div className={`fresh ${stale ? "stale" : "ok"}`}>
+      <span>{label}</span>
+      <strong>{date}</strong>
+      <span className="muted">{days <= 0 ? "today" : `${days} day${days > 1 ? "s" : ""} ago`}</span>
+    </div>
+  );
+}
+
+export function Dashboard({ charts, titles, india, languagesUpdated }: {
+  charts: WeeklyChart[]; titles: Title[]; india: IndiaData | null; languagesUpdated: string | null;
+}) {
+  const latestChart = [...charts].sort((a, b) => b.date.localeCompare(a.date))[0]?.date;
+  const withLang = titles.filter((t) => t.languages.length > 0).length;
+  const langCounts: Record<string, number> = {};
+  for (const t of titles) for (const l of t.languages) langCounts[l] = (langCounts[l] ?? 0) + 1;
+  const languageBars = toBars(langCounts).sort((a, b) => b.value - a.value);
   const movies = titles.filter((t) => !t.isSeries).length;
   const platformCounts: Record<string, number> = {};
   for (const t of titles) for (const p of t.platforms) platformCounts[p] = (platformCounts[p] ?? 0) + 1;
@@ -68,6 +90,14 @@ export function Dashboard({ charts, titles }: { charts: WeeklyChart[]; titles: T
         <Kpi cls="k5" label="Platforms" value={platforms.length} />
       </section>
       <section className="grid">
+        <Card span={12} accent="#64748b" title="Data freshness">
+          <div className="fresh-row">
+            {latestChart && <Freshness label="Latest Binged chart" date={latestChart} stale={daysSince(latestChart) > 9} />}
+            {india && <Freshness label="India OTT data" date={india.updated} stale={daysSince(india.updated) > 9} />}
+            {languagesUpdated && <Freshness label="Language data" date={languagesUpdated} stale={daysSince(languagesUpdated) > 9} />}
+          </div>
+          <p className="note">Turns amber when a source is more than 9 days old. Binged updates every Saturday.</p>
+        </Card>
         <Card span={4} accent="#3b82f6" title="Titles by platform">
           <ResponsiveContainer width="100%" height={280}>
             <PieChart>
@@ -95,6 +125,9 @@ export function Dashboard({ charts, titles }: { charts: WeeklyChart[]; titles: T
               ))}
             </BarChart>
           </ResponsiveContainer>
+        </Card>
+        <Card span={6} accent="#06b6d4" title={`Languages (${withLang} of ${titles.length} titles)`}>
+          {languageBars.length ? <BarChartBox data={languageBars} /> : <p className="muted">No language data yet.</p>}
         </Card>
         <Card span={6} accent="#ff8a3d" title="Releases by day of week">
           <BarChartBox data={days} />
@@ -442,5 +475,65 @@ export function WeeklyChartsView({ charts }: { charts: WeeklyChart[] }) {
       )}
       {!prev && chart && <p className="note">Movement starts from the second chart.</p>}
     </div>
+  );
+}
+
+// ---------- Search across charts and India OTT lists ----------
+export function SearchView({ titles, india }: { titles: Title[]; india: IndiaData | null }) {
+  const [q, setQ] = useState("");
+  const needle = q.trim().toLowerCase();
+  const matchedTitles = needle.length < 2 ? [] : titles.filter((t) => t.title.toLowerCase().includes(needle)).slice(0, 50);
+  const indiaRows = needle.length < 2 || !india
+    ? []
+    : india.lists.flatMap((l) => l.rows.filter((r) => r.title.toLowerCase().includes(needle)).map((r) => ({ list: l.title, ...r })));
+  return (
+    <>
+      <div className="card">
+        <div className="controls">
+          <input type="search" autoFocus placeholder="Search every title…" value={q} onChange={(e) => setQ(e.target.value)} />
+        </div>
+        {needle.length < 2 && <p className="note">Type at least two letters to search Binged charts and India OTT lists.</p>}
+      </div>
+      {matchedTitles.length > 0 && (
+        <div className="card">
+          <h2>Binged charts <span className="pill">{matchedTitles.length} shown</span></h2>
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Title</th><th>Type</th><th>Language</th><th>Released</th><th>Platform</th><th>Weeks</th><th>Best rank</th></tr></thead>
+              <tbody>
+                {matchedTitles.map((t) => (
+                  <tr key={t.key}>
+                    <td>{t.title}</td>
+                    <td>{t.isSeries ? "Series" : "Movie"}</td>
+                    <td>{t.languages.length ? t.languages.join(", ") : "Not listed"}</td>
+                    <td>{t.release}</td><td>{t.platforms.join(" / ")}</td><td>{t.weeks}</td><td>{t.bestRank}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+      {indiaRows.length > 0 && (
+        <div className="card">
+          <h2>India OTT lists <span className="pill">{indiaRows.length} rows</span></h2>
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>List</th><th>#</th><th>Title</th><th>Language</th><th>Platform</th></tr></thead>
+              <tbody>
+                {indiaRows.map((r, i) => (
+                  <tr key={`${r.list}-${i}`}>
+                    <td>{r.list}</td><td>{r.rank}</td><td>{r.title}</td><td>{r.language || "—"}</td><td>{r.platform}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+      {needle.length >= 2 && matchedTitles.length === 0 && indiaRows.length === 0 && (
+        <div className="card"><p className="muted">No matches for “{q}”.</p></div>
+      )}
+    </>
   );
 }

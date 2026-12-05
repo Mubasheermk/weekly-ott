@@ -97,3 +97,10 @@ tr.history td { background: #fbf9ff; }
 .move.down { color: #d64545; }
 .move.new { color: #3b82f6; }
 .move.back { color: #8b5cf6; }
+
+/* medium effort: freshness, search */
+.fresh-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.fresh { border: 1px solid #d9cff0; border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 180px; }
+.fresh strong { font-size: 16px; }
+.fresh.stale { border-color: #f5a524; background: #fff8e8; }
+.fresh.ok { border-color: #bbe5c9; background: #f3fbf6; }
