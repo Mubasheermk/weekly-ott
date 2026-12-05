@@ -1,9 +1,20 @@
-import { Fragment, useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import {
   Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart,
   ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
-import { countBy, normTitle, type Title, type WeeklyChart } from "./lib/titles";
+import { countBy, lookupRating, normTitle, type RatingInfo, type Title, type WeeklyChart } from "./lib/titles";
+
+export interface BingedExtras {
+  updated: string;
+  source: string;
+  trending: { rank: number; title: string; url: string }[];
+  anticipated: { rank: number; title: string; url: string }[];
+  ratings: Record<string, RatingInfo>;
+  kinds: Record<string, string>;
+}
+
+const INDIAN_LANGS = new Set(["Hindi", "Telugu", "Tamil", "Malayalam", "Kannada", "Bengali", "Marathi", "Punjabi", "Gujarati", "Bhojpuri", "Urdu", "Oriya", "Assamese", "Haryanvi", "Rajasthani"]);
 
 function downloadCSV(name: string, rows: (string | number)[][]) {
   const esc = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
@@ -129,6 +140,13 @@ export function Dashboard({ charts, titles, india, languagesUpdated }: {
         <Card span={6} accent="#06b6d4" title={`Languages (${withLang} of ${titles.length} titles)`}>
           {languageBars.length ? <BarChartBox data={languageBars} /> : <p className="muted">No language data yet.</p>}
         </Card>
+        <Card span={6} accent="#a855f7" title="Indian vs other languages">
+          <BarChartBox data={[
+            { name: "Indian languages", value: titles.filter((t) => t.languages.some((l) => INDIAN_LANGS.has(l))).length },
+            { name: "Other only", value: titles.filter((t) => t.languages.length > 0 && !t.languages.some((l) => INDIAN_LANGS.has(l))).length },
+            { name: "Not listed", value: titles.filter((t) => t.languages.length === 0).length },
+          ]} />
+        </Card>
         <Card span={6} accent="#ff8a3d" title="Releases by day of week">
           <BarChartBox data={days} />
         </Card>
@@ -189,7 +207,7 @@ type SortKey = "title" | "type" | "iso" | "platform" | "weeks" | "bestRank";
 
 export function TitlesTable({ titles, charts }: { titles: Title[]; charts: WeeklyChart[] }) {
   const [q, setQ] = useState("");
-  const [openKey, setOpenKey] = useState<string | null>(null);
+  const [selected, setSelected] = useState<Title | null>(null);
   const [platform, setPlatform] = useState("");
   const [type, setType] = useState("");
   const [sortKey, setSortKey] = useState<SortKey>("iso");
@@ -246,8 +264,8 @@ export function TitlesTable({ titles, charts }: { titles: Title[]; charts: Weekl
         </select>
         <span className="count">{rows.length} of {titles.length}</span>
         <button className="btn" onClick={() => downloadCSV("binged-titles.csv", [
-          ["Title", "Type", "Language", "Released", "Day", "Platform", "Weeks", "Best rank"],
-          ...rows.map((t) => [t.title, t.isSeries ? "Series" : "Movie", t.languages.join(", ") || "Not listed",
+          ["Title", "Type", "Language", "Review", "Released", "Day", "Platform", "Weeks", "Best rank"],
+          ...rows.map((t) => [t.title, t.isSeries ? "Series" : "Movie", t.languages.join(", ") || "Not listed", t.rating ?? "",
             t.release, t.day ?? "", t.platforms.join(" / "), t.weeks, t.bestRank]),
         ])}>Export CSV</button>
       </div>
@@ -258,6 +276,7 @@ export function TitlesTable({ titles, charts }: { titles: Title[]; charts: Weekl
               <th onClick={() => sortBy("title")}>Title{arrow("title")}</th>
               <th onClick={() => sortBy("type")}>Type{arrow("type")}</th>
               <th>Language</th>
+              <th>Review</th>
               <th onClick={() => sortBy("iso")}>Released{arrow("iso")}</th>
               <th>Day</th>
               <th onClick={() => sortBy("platform")}>Platform{arrow("platform")}</th>
@@ -267,30 +286,84 @@ export function TitlesTable({ titles, charts }: { titles: Title[]; charts: Weekl
           </thead>
           <tbody>
             {rows.map((t) => (
-              <Fragment key={t.key}>
-                <tr className="clickable" onClick={() => setOpenKey(openKey === t.key ? null : t.key)}>
-                  <td>{t.title}</td>
-                  <td><span className={`tag ${t.isSeries ? "series" : "movie"}`}>{t.isSeries ? "Series" : "Movie"}</span></td>
-                  <td>{t.languages.length ? t.languages.join(", ") : "Not listed"}</td>
-                  <td>{t.release}</td>
-                  <td>{t.day ?? "—"}</td>
-                  <td>{t.platforms.join(" / ")}</td>
-                  <td>{t.weeks}</td>
-                  <td>{t.bestRank}</td>
-                </tr>
-                {openKey === t.key && (
-                  <tr className="history">
-                    <td colSpan={8}>
-                      <RankHistory title={t.title} charts={charts} />
-                    </td>
-                  </tr>
-                )}
-              </Fragment>
+              <tr key={t.key} className="clickable" onClick={() => setSelected(t)}>
+                <td>{t.title}</td>
+                <td><span className={`tag ${t.isSeries ? "series" : "movie"}`}>{t.isSeries ? "Series" : "Movie"}</span></td>
+                <td>{t.languages.length ? t.languages.join(", ") : "Not listed"}</td>
+                <td>{t.rating ?? "—"}</td>
+                <td>{t.release}</td>
+                <td>{t.day ?? "—"}</td>
+                <td>{t.platforms.join(" / ")}</td>
+                <td>{t.weeks}</td>
+                <td>{t.bestRank}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {selected && <TitleModal title={selected} charts={charts} onClose={() => setSelected(null)} />}
+    </div>
+  );
+}
+
+// ---------- Title detail ----------
+function TitleModal({ title, charts, onClose }: { title: Title; charts: WeeklyChart[]; onClose: () => void }) {
+  return (
+    <div className="modal-bg" onClick={onClose}>
+      <div className="modal" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-head">
+          <h2>{title.title}</h2>
+          <button className="btn" onClick={onClose}>Close</button>
+        </div>
+        <div className="tags-row">
+          <span className={`tag ${title.isSeries ? "series" : "movie"}`}>{title.isSeries ? "Series" : "Movie"}</span>
+          <span className="pill">{title.languages.length ? title.languages.join(", ") : "Language not listed"}</span>
+          <span className="pill">Review: {title.rating ?? "not listed"}</span>
+          {title.platforms.map((p) => <span key={p} className="pill">{p}</span>)}
+        </div>
+        <p className="note">
+          Released {title.release}{title.day ? ` (${title.day})` : ""} · on {title.weeks} weekly chart{title.weeks > 1 ? "s" : ""}, best rank #{title.bestRank}
+        </p>
+        <h3>Chart history</h3>
+        <RankHistory title={title.title} charts={charts} />
+      </div>
+    </div>
+  );
+}
+
+// ---------- Trending and most anticipated (Binged) ----------
+export function TrendingView({ extras, titles }: { extras: BingedExtras; titles: Title[] }) {
+  const onCharts = useMemo(() => new Set(titles.map((t) => normTitle(t.title))), [titles]);
+  const block = (heading: string, items: { rank: number; title: string }[]) => (
+    <div className="card span-6" style={{ borderTopColor: "#ff4d8d" }}>
+      <h2>{heading}</h2>
+      <div className="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Title</th><th>Review</th><th>On our charts</th></tr></thead>
+          <tbody>
+            {items.map((i) => (
+              <tr key={`${heading}-${i.rank}`}>
+                <td>{i.rank}</td>
+                <td>{i.title}</td>
+                <td>{lookupRating(extras.ratings, normTitle(i.title)) ?? "—"}</td>
+                <td>{onCharts.has(normTitle(i.title)) ? <span className="pill">Yes</span> : "—"}</td>
+              </tr>
             ))}
           </tbody>
         </table>
       </div>
     </div>
+  );
+  return (
+    <>
+      <p className="note">
+        Trending and most anticipated lists from Binged, as of {extras.updated}. Review verdicts appear only where Binged shows one.
+      </p>
+      <div className="grid">
+        {block("Trending on Indian OTT this week", extras.trending)}
+        {block("Most anticipated", extras.anticipated)}
+      </div>
+    </>
   );
 }
 

@@ -23,6 +23,27 @@ export interface Title {
   chartDates: string[];
   isSeries: boolean;
   languages: string[]; // from Binged; empty when not listed
+  kind: "Film" | "Series" | null; // from Binged where known
+  rating: string | null; // Binged review verdict where known
+}
+
+export interface RatingInfo { rating: string; kind: string; genre: string; label: string; url: string }
+
+export interface TitleInfo {
+  languages: Record<string, string[]>;
+  kinds: Record<string, string>;
+  ratings: Record<string, RatingInfo>;
+}
+
+// Looks up a review verdict by normalized title. Some review slugs are longer than the title, so allow a prefix match.
+export function lookupRating(ratings: Record<string, RatingInfo>, key: string): string | null {
+  if (ratings[key]) return ratings[key].rating;
+  if (key.length >= 6) {
+    for (const k of Object.keys(ratings)) {
+      if (k.length >= 6 && (key.startsWith(k) || k.startsWith(key))) return ratings[k].rating;
+    }
+  }
+  return null;
 }
 
 const MONTHS: Record<string, string> = {
@@ -49,10 +70,7 @@ export function normTitle(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
-export function buildTitles(
-  charts: WeeklyChart[],
-  languages: Record<string, string[]> = {},
-): Title[] {
+export function buildTitles(charts: WeeklyChart[], info?: TitleInfo): Title[] {
   const groups = new Map<string, Title>();
   for (const chart of charts) {
     for (const e of chart.entries) {
@@ -72,8 +90,12 @@ export function buildTitles(
           bestRank: e.rank,
           chartDates: [],
           isSeries: SERIES_RE.test(e.title),
-          languages: languages[normTitle(e.title)] ?? [],
+          languages: info?.languages[normTitle(e.title)] ?? [],
+          kind: (info?.kinds[normTitle(e.title)] as Title["kind"]) ?? null,
+          rating: info ? lookupRating(info.ratings, normTitle(e.title)) : null,
         };
+        // Binged's own type label wins over the title-based guess
+        if (t.kind) t.isSeries = t.kind === "Series";
         groups.set(key, t);
       }
       if (!t.platforms.includes(e.platform)) t.platforms.push(e.platform);

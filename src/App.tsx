@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { buildTitles, type WeeklyChart } from "./lib/titles";
 import {
-  Dashboard, DigestView, IndiaView, MoviesByMonth, SearchView, TitlesTable, UpcomingView, WeeklyChartsView,
-  type IndiaData, type UpcomingData,
+  Dashboard, DigestView, IndiaView, MoviesByMonth, SearchView, TitlesTable, TrendingView, UpcomingView, WeeklyChartsView,
+  type BingedExtras, type IndiaData, type UpcomingData,
 } from "./views";
 
 interface Meta {
@@ -11,7 +11,7 @@ interface Meta {
   chartCount: number;
 }
 
-type Tab = "dashboard" | "titles" | "movies" | "charts" | "india" | "upcoming" | "digest" | "search";
+type Tab = "dashboard" | "titles" | "movies" | "charts" | "india" | "upcoming" | "trending" | "digest" | "search";
 const TABS: { id: Tab; label: string }[] = [
   { id: "dashboard", label: "Dashboard" },
   { id: "titles", label: "All titles" },
@@ -19,6 +19,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "charts", label: "Weekly charts" },
   { id: "india", label: "India OTT" },
   { id: "upcoming", label: "Upcoming" },
+  { id: "trending", label: "Trending" },
   { id: "digest", label: "Digest" },
   { id: "search", label: "Search" },
 ];
@@ -34,6 +35,7 @@ export default function App() {
   const [languages, setLanguages] = useState<Record<string, string[]>>({});
   const [languagesUpdated, setLanguagesUpdated] = useState<string | null>(null);
   const [upcoming, setUpcoming] = useState<UpcomingData | null>(null);
+  const [extras, setExtras] = useState<BingedExtras | null>(null);
 
   useEffect(() => {
     Promise.all([
@@ -58,6 +60,10 @@ export default function App() {
         setLanguagesUpdated(d?.updated ?? null);
       })
       .catch(() => setLanguages({}));
+    fetch(`${BASE}data/binged-extras.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<BingedExtras>) : null))
+      .then((d) => setExtras(d))
+      .catch(() => setExtras(null));
     fetch(`${BASE}data/upcoming.json`)
       .then((r) => (r.ok ? (r.json() as Promise<UpcomingData>) : null))
       .then((d) => setUpcoming(d))
@@ -68,7 +74,17 @@ export default function App() {
       .catch(() => setIndia(null));
   }, []);
 
-  const titles = useMemo(() => (charts ? buildTitles(charts, languages) : []), [charts, languages]);
+  const titles = useMemo(
+    () =>
+      charts
+        ? buildTitles(charts, {
+            languages,
+            kinds: extras?.kinds ?? {},
+            ratings: extras?.ratings ?? {},
+          })
+        : [],
+    [charts, languages, extras],
+  );
 
   if (error) return <div className="status">Could not load data. {error}</div>;
   if (!charts) return <div className="status">Loading…</div>;
@@ -100,6 +116,8 @@ export default function App() {
         {tab === "charts" && <WeeklyChartsView charts={charts} titles={titles} />}
         {tab === "upcoming" &&
           (upcoming ? <UpcomingView upcoming={upcoming} /> : <div className="status">Upcoming data not available.</div>)}
+        {tab === "trending" &&
+          (extras ? <TrendingView extras={extras} titles={titles} /> : <div className="status">Trending data not available.</div>)}
         {tab === "digest" && <DigestView charts={charts} upcoming={upcoming} />}
         {tab === "search" && <SearchView titles={titles} india={india} />}
         {tab === "india" &&
