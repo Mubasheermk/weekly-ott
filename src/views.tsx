@@ -1,9 +1,20 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { Fragment, useMemo, useState, type ReactNode } from "react";
 import {
   Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart,
   ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
-import { countBy, type Title, type WeeklyChart } from "./lib/titles";
+import { countBy, normTitle, type Title, type WeeklyChart } from "./lib/titles";
+
+function downloadCSV(name: string, rows: (string | number)[][]) {
+  const esc = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
+  const body = rows.map((r) => r.map(esc).join(",")).join("\n");
+  const url = URL.createObjectURL(new Blob([body], { type: "text/csv;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(url);
+}
 
 export const COLORS = [
   "#ff4d8d", "#ff8a3d", "#ffc83d", "#2ecc71", "#1abc9c", "#3b82f6",
@@ -34,6 +45,18 @@ export function Dashboard({ charts, titles }: { charts: WeeklyChart[]; titles: T
   const top = [...titles]
     .sort((a, b) => b.weeks - a.weeks || a.bestRank - b.bestRank || a.title.localeCompare(b.title))
     .slice(0, 10);
+  const chartsAsc = [...charts].sort((a, b) => a.date.localeCompare(b.date));
+  const topPlatforms = platforms.slice(0, 6).map((p) => p.name);
+  const shareKeys = [...topPlatforms, "Other"];
+  const share = chartsAsc.map((c) => {
+    const row: Record<string, number | string> = { name: c.date.slice(5) };
+    for (const k of shareKeys) row[k] = 0;
+    for (const e of c.entries) {
+      const k = topPlatforms.includes(e.platform) ? e.platform : "Other";
+      row[k] = (row[k] as number) + 1;
+    }
+    return row;
+  });
 
   return (
     <>
@@ -58,6 +81,20 @@ export function Dashboard({ charts, titles }: { charts: WeeklyChart[]; titles: T
         </Card>
         <Card span={8} accent="#2ecc71" title="Releases by month">
           <BarChartBox data={months} />
+        </Card>
+        <Card span={12} accent="#8b5cf6" title="Platform share of each weekly chart">
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart data={share} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#eee8fb" />
+              <XAxis dataKey="name" tick={{ fontSize: 12 }} />
+              <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
+              <Tooltip />
+              <Legend wrapperStyle={{ fontSize: 12 }} />
+              {shareKeys.map((k, i) => (
+                <Bar key={k} dataKey={k} stackId="share" fill={k === "Other" ? "#b8b0c9" : COLORS[i % COLORS.length]} />
+              ))}
+            </BarChart>
+          </ResponsiveContainer>
         </Card>
         <Card span={6} accent="#ff8a3d" title="Releases by day of week">
           <BarChartBox data={days} />
@@ -117,8 +154,9 @@ function BarChartBox({ data }: { data: { name: string; value: number }[] }) {
 // ---------- All titles (sortable, filterable) ----------
 type SortKey = "title" | "type" | "iso" | "platform" | "weeks" | "bestRank";
 
-export function TitlesTable({ titles }: { titles: Title[] }) {
+export function TitlesTable({ titles, charts }: { titles: Title[]; charts: WeeklyChart[] }) {
   const [q, setQ] = useState("");
+  const [openKey, setOpenKey] = useState<string | null>(null);
   const [platform, setPlatform] = useState("");
   const [type, setType] = useState("");
   const [sortKey, setSortKey] = useState<SortKey>("iso");
@@ -174,6 +212,11 @@ export function TitlesTable({ titles }: { titles: Title[] }) {
           <option value="series">Series (from title)</option>
         </select>
         <span className="count">{rows.length} of {titles.length}</span>
+        <button className="btn" onClick={() => downloadCSV("binged-titles.csv", [
+          ["Title", "Type", "Language", "Released", "Day", "Platform", "Weeks", "Best rank"],
+          ...rows.map((t) => [t.title, t.isSeries ? "Series" : "Movie", t.languages.join(", ") || "Not listed",
+            t.release, t.day ?? "", t.platforms.join(" / "), t.weeks, t.bestRank]),
+        ])}>Export CSV</button>
       </div>
       <div className="table-wrap">
         <table>
@@ -191,16 +234,25 @@ export function TitlesTable({ titles }: { titles: Title[] }) {
           </thead>
           <tbody>
             {rows.map((t) => (
-              <tr key={t.key}>
-                <td>{t.title}</td>
-                <td><span className={`tag ${t.isSeries ? "series" : "movie"}`}>{t.isSeries ? "Series" : "Movie"}</span></td>
-                <td>{t.languages.length ? t.languages.join(", ") : "Not listed"}</td>
-                <td>{t.release}</td>
-                <td>{t.day ?? "—"}</td>
-                <td>{t.platforms.join(" / ")}</td>
-                <td>{t.weeks}</td>
-                <td>{t.bestRank}</td>
-              </tr>
+              <Fragment key={t.key}>
+                <tr className="clickable" onClick={() => setOpenKey(openKey === t.key ? null : t.key)}>
+                  <td>{t.title}</td>
+                  <td><span className={`tag ${t.isSeries ? "series" : "movie"}`}>{t.isSeries ? "Series" : "Movie"}</span></td>
+                  <td>{t.languages.length ? t.languages.join(", ") : "Not listed"}</td>
+                  <td>{t.release}</td>
+                  <td>{t.day ?? "—"}</td>
+                  <td>{t.platforms.join(" / ")}</td>
+                  <td>{t.weeks}</td>
+                  <td>{t.bestRank}</td>
+                </tr>
+                {openKey === t.key && (
+                  <tr className="history">
+                    <td colSpan={8}>
+                      <RankHistory title={t.title} charts={charts} />
+                    </td>
+                  </tr>
+                )}
+              </Fragment>
             ))}
           </tbody>
         </table>
@@ -315,32 +367,80 @@ export function IndiaView({ india, titles }: { india: IndiaData; titles: Title[]
   );
 }
 
+// ---------- Rank history for one title ----------
+function RankHistory({ title, charts }: { title: string; charts: WeeklyChart[] }) {
+  const key = normTitle(title);
+  const history = [...charts]
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .flatMap((c) => {
+      const e = c.entries.find((x) => normTitle(x.title) === key);
+      return e ? [{ date: c.date, rank: e.rank }] : [];
+    });
+  if (!history.length) return <span className="muted">No chart history.</span>;
+  return (
+    <div className="history-chips">
+      {history.map((h) => (
+        <span key={h.date} className="pill">{h.date}: #{h.rank}</span>
+      ))}
+    </div>
+  );
+}
+
 // ---------- Weekly charts ----------
 export function WeeklyChartsView({ charts }: { charts: WeeklyChart[] }) {
   const ordered = [...charts].sort((a, b) => b.date.localeCompare(a.date));
   const [date, setDate] = useState(ordered[0]?.date ?? "");
-  const chart = ordered.find((c) => c.date === date) ?? ordered[0];
+  const idx = Math.max(0, ordered.findIndex((c) => c.date === date));
+  const chart = ordered[idx] ?? ordered[0];
+  const prev = ordered[idx + 1];
+  const earlier = ordered.slice(idx + 1);
+
+  const movement = (title: string, rank: number): { label: string; cls: string } => {
+    const key = normTitle(title);
+    if (!prev) return { label: "—", cls: "muted" };
+    const prevEntry = prev.entries.find((x) => normTitle(x.title) === key);
+    if (!prevEntry) {
+      const seenBefore = earlier.some((c) => c.entries.some((x) => normTitle(x.title) === key));
+      return seenBefore ? { label: "Back", cls: "back" } : { label: "New", cls: "new" };
+    }
+    const diff = prevEntry.rank - rank;
+    if (diff > 0) return { label: `▲ ${diff}`, cls: "up" };
+    if (diff < 0) return { label: `▼ ${-diff}`, cls: "down" };
+    return { label: "=", cls: "muted" };
+  };
+
   return (
     <div className="card">
       <div className="controls">
         <select value={chart?.date} onChange={(e) => setDate(e.target.value)}>
           {ordered.map((c) => <option key={c.date} value={c.date}>{c.date}</option>)}
         </select>
+        {chart && (
+          <button className="btn" onClick={() => downloadCSV(`binged-chart-${chart.date}.csv`, [
+            ["Rank", "Title", "Released", "Platform", "Movement"],
+            ...chart.entries.map((e) => [e.rank, e.title, e.release, e.platform, movement(e.title, e.rank).label]),
+          ])}>Export CSV</button>
+        )}
       </div>
       {chart && (
         <div className="table-wrap">
           <table>
-            <thead><tr><th>Rank</th><th>Title</th><th>Released</th><th>Platform</th></tr></thead>
+            <thead><tr><th>Rank</th><th>Title</th><th>Released</th><th>Platform</th><th>Movement</th></tr></thead>
             <tbody>
-              {chart.entries.map((e) => (
-                <tr key={`${e.rank}-${e.title}`}>
-                  <td>{e.rank}</td><td>{e.title}</td><td>{e.release}</td><td>{e.platform}</td>
-                </tr>
-              ))}
+              {chart.entries.map((e) => {
+                const m = movement(e.title, e.rank);
+                return (
+                  <tr key={`${e.rank}-${e.title}`}>
+                    <td>{e.rank}</td><td>{e.title}</td><td>{e.release}</td><td>{e.platform}</td>
+                    <td><span className={`move ${m.cls}`}>{m.label}</span></td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
       )}
+      {!prev && chart && <p className="note">Movement starts from the second chart.</p>}
     </div>
   );
 }

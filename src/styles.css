@@ -84,3 +84,16 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 0 
 .sources { margin: 0; padding-left: 18px; line-height: 1.8; }
 .sources a { color: var(--purple); font-weight: 600; }
 .muted { color: var(--muted); font-size: 13px; }
+
+/* quick wins: export button, clickable rows, rank history, movement */
+.btn { margin-left: auto; border: 1px solid #d9cff0; background: #fff; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 13px; }
+.btn:hover { background: #f6f1ff; }
+tr.clickable { cursor: pointer; }
+tr.clickable:hover td { background: #faf7ff; }
+tr.history td { background: #fbf9ff; }
+.history-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.move { font-weight: 600; font-size: 13px; }
+.move.up { color: #1f9d55; }
+.move.down { color: #d64545; }
+.move.new { color: #3b82f6; }
+.move.back { color: #8b5cf6; }

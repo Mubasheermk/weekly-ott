@@ -80,7 +80,7 @@ export default function App() {
       </header>
       <main>
         {tab === "dashboard" && <Dashboard charts={charts} titles={titles} />}
-        {tab === "titles" && <TitlesTable titles={titles} />}
+        {tab === "titles" && <TitlesTable titles={titles} charts={charts} />}
         {tab === "movies" && <MoviesByMonth titles={titles} />}
         {tab === "charts" && <WeeklyChartsView charts={charts} />}
         {tab === "india" &&
