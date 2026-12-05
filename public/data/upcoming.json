@@ -10,7 +10,8 @@
       "languages": [
         "English"
       ],
-      "genres": "Comedy, Mystery, Crime"
+      "genres": "Comedy, Mystery, Crime",
+      "platform": "Jio Hotstar"
     },
     {
       "title": "Maxton Hall – The World Between Us Season 3",
@@ -20,7 +21,8 @@
       "languages": [
         "German"
       ],
-      "genres": "Drama"
+      "genres": "Drama",
+      "platform": "Amazon"
     },
     {
       "title": "Dr. Hassan",
@@ -30,7 +32,8 @@
       "languages": [
         "Hindi"
       ],
-      "genres": "Drama"
+      "genres": "Drama",
+      "platform": "Jio Hotstar"
     },
     {
       "title": "Chor Nikal Ke Bhaga 2",
@@ -40,7 +43,8 @@
       "languages": [
         "Hindi"
       ],
-      "genres": "Action"
+      "genres": "Action",
+      "platform": "Netflix"
     },
     {
       "title": "Emily in Paris Season 6",
@@ -51,7 +55,8 @@
         "English",
         "French"
       ],
-      "genres": "Drama, ComedyEnglish,"
+      "genres": "Drama, ComedyEnglish,",
+      "platform": "Netflix"
     },
     {
       "title": "Harry Potter",
@@ -61,7 +66,8 @@
       "languages": [
         "English"
       ],
-      "genres": "Sci-Fi & Fantasy, Action & Adventure, Family"
+      "genres": "Sci-Fi & Fantasy, Action & Adventure, Family",
+      "platform": "Jio Hotstar"
     },
     {
       "title": "Neuromancer",
@@ -71,7 +77,8 @@
       "languages": [
         "English"
       ],
-      "genres": "Sci-Fi & Fantasy, Mystery"
+      "genres": "Sci-Fi & Fantasy, Mystery",
+      "platform": "Apple TV+"
     },
     {
       "title": "AGS28",
@@ -85,7 +92,8 @@
         "Telugu",
         "Hindi"
       ],
-      "genres": "Action, DramaKannada, Malayalam, Tamil, Telugu,"
+      "genres": "Action, DramaKannada, Malayalam, Tamil, Telugu,",
+      "platform": "Netflix"
     },
     {
       "title": "Alias Rukmini",
@@ -95,7 +103,8 @@
       "languages": [
         "Telugu"
       ],
-      "genres": "Romance, Drama"
+      "genres": "Romance, Drama",
+      "platform": null
     },
     {
       "title": "An Ordinary Man",
@@ -109,7 +118,8 @@
         "Malayalam",
         "Hindi"
       ],
-      "genres": "Comedy, DramaTamil, Telugu, Kannada, Malayalam,"
+      "genres": "Comedy, DramaTamil, Telugu, Kannada, Malayalam,",
+      "platform": "Netflix"
     },
     {
       "title": "Apsara",
@@ -119,7 +129,8 @@
       "languages": [
         "Tamil"
       ],
-      "genres": "Drama"
+      "genres": "Drama",
+      "platform": "Aha Video"
     },
     {
       "title": "Ayyapan",
@@ -127,7 +138,8 @@
       "iso": null,
       "kind": "Series",
       "languages": [],
-      "genres": "Animation"
+      "genres": "Animation",
+      "platform": "ZEE5"
     },
     {
       "title": "Bitcoin Scam",
@@ -137,7 +149,8 @@
       "languages": [
         "Kannada"
       ],
-      "genres": "Crime"
+      "genres": "Crime",
+      "platform": "ZEE5"
     },
     {
       "title": "Black Warrant Season 2",
@@ -147,7 +160,8 @@
       "languages": [
         "Hindi"
       ],
-      "genres": "Crime"
+      "genres": "Crime",
+      "platform": "Netflix"
     },
     {
       "title": "Call Me Bae Season 2",
@@ -158,7 +172,8 @@
         "Hindi",
         "English"
       ],
-      "genres": "Drama, ComedyHindi,"
+      "genres": "Drama, ComedyHindi,",
+      "platform": "Amazon"
     },
     {
       "title": "Dayangaram",
@@ -172,7 +187,8 @@
         "Tamil",
         "Telugu"
       ],
-      "genres": "Comedy, DramaHindi, Kannada, Malayalam, Tamil,"
+      "genres": "Comedy, DramaHindi, Kannada, Malayalam, Tamil,",
+      "platform": "Netflix"
     },
     {
       "title": "Dhumketu",
@@ -182,7 +198,8 @@
       "languages": [
         "Bengali"
       ],
-      "genres": "Drama"
+      "genres": "Drama",
+      "platform": "ZEE5"
     },
     {
       "title": "Gangs of Puri Season 2",
@@ -192,7 +209,8 @@
       "languages": [
         "Oriya"
       ],
-      "genres": "Drama, Crime, Thriller"
+      "genres": "Drama, Crime, Thriller",
+      "platform": "Other"
     },
     {
       "title": "INVINCIBLE Season 4",
@@ -202,7 +220,8 @@
       "languages": [
         "English"
       ],
-      "genres": "Animation, Sci-Fi & Fantasy, Action & Adventure, Drama"
+      "genres": "Animation, Sci-Fi & Fantasy, Action & Adventure, Drama",
+      "platform": "Amazon"
     },
     {
       "title": "KJQ: King Jackie Queen",
@@ -212,7 +231,8 @@
       "languages": [
         "Telugu"
       ],
-      "genres": "Action, Drama"
+      "genres": "Action, Drama",
+      "platform": null
     }
   ]
 }

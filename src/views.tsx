@@ -542,7 +542,7 @@ export function SearchView({ titles, india }: { titles: Title[]; india: IndiaDat
 export interface UpcomingData {
   updated: string;
   source: string;
-  items: { title: string; date: string | null; iso: string | null; kind: string; languages: string[]; genres: string }[];
+  items: { title: string; date: string | null; iso: string | null; kind: string; platform: string | null; languages: string[]; genres: string }[];
 }
 
 export function UpcomingView({ upcoming }: { upcoming: UpcomingData }) {
@@ -557,13 +557,14 @@ export function UpcomingView({ upcoming }: { upcoming: UpcomingData }) {
       <div className="card">
         <div className="table-wrap">
           <table>
-            <thead><tr><th>Release</th><th>Title</th><th>Type</th><th>Language</th><th>Genres</th></tr></thead>
+            <thead><tr><th>Release</th><th>Title</th><th>Type</th><th>Platform</th><th>Language</th><th>Genres</th></tr></thead>
             <tbody>
               {sorted.map((u) => (
                 <tr key={u.title}>
                   <td>{u.date ?? "Not listed"}</td>
                   <td>{u.title}</td>
                   <td><span className={`tag ${u.kind === "Series" ? "series" : "movie"}`}>{u.kind}</span></td>
+                  <td>{u.platform ?? "Not listed"}</td>
                   <td>{u.languages.length ? u.languages.join(", ") : "Not listed"}</td>
                   <td>{u.genres || "—"}</td>
                 </tr>

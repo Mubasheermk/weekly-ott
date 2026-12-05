@@ -32,7 +32,7 @@ if (soon.length) {
   <link>${site}</link>
   <guid isPermaLink="false">upcoming-${upcoming.updated}</guid>
   <pubDate>${rfc822(upcoming.updated)}</pubDate>
-  <description>${esc(soon.map((u) => `${u.date}: ${u.title} (${u.kind})`).join("\n"))}</description>
+  <description>${esc(soon.map((u) => `${u.date}: ${u.title} (${u.kind}${u.platform ? ", " + u.platform : ""})`).join("\n"))}</description>
 </item>`);
 }
 
