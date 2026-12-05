@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { buildTitles, type WeeklyChart } from "./lib/titles";
-import { Dashboard, MoviesByMonth, TitlesTable, WeeklyChartsView } from "./views";
+import { Dashboard, IndiaView, MoviesByMonth, TitlesTable, WeeklyChartsView, type IndiaData } from "./views";
 
 interface Meta {
   lastChecked: string;
@@ -8,12 +8,13 @@ interface Meta {
   chartCount: number;
 }
 
-type Tab = "dashboard" | "titles" | "movies" | "charts";
+type Tab = "dashboard" | "titles" | "movies" | "charts" | "india";
 const TABS: { id: Tab; label: string }[] = [
   { id: "dashboard", label: "Dashboard" },
   { id: "titles", label: "All titles" },
   { id: "movies", label: "Movies by month" },
   { id: "charts", label: "Weekly charts" },
+  { id: "india", label: "India OTT" },
 ];
 
 const BASE = import.meta.env.BASE_URL;
@@ -23,6 +24,7 @@ export default function App() {
   const [meta, setMeta] = useState<Meta | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>("dashboard");
+  const [india, setIndia] = useState<IndiaData | null>(null);
 
   useEffect(() => {
     Promise.all([
@@ -40,6 +42,10 @@ export default function App() {
         setMeta(m);
       })
       .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
+    fetch(`${BASE}data/india-ott.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<IndiaData>) : null))
+      .then((d) => setIndia(d))
+      .catch(() => setIndia(null));
   }, []);
 
   const titles = useMemo(() => (charts ? buildTitles(charts) : []), [charts]);
@@ -72,6 +78,8 @@ export default function App() {
         {tab === "titles" && <TitlesTable titles={titles} />}
         {tab === "movies" && <MoviesByMonth titles={titles} />}
         {tab === "charts" && <WeeklyChartsView charts={charts} />}
+        {tab === "india" &&
+          (india ? <IndiaView india={india} titles={titles} /> : <div className="status">India OTT data not available.</div>)}
       </main>
       <footer>
         {meta && <>Last checked {meta.lastChecked} · {meta.chartCount} weekly charts · </>}

@@ -244,6 +244,75 @@ export function MoviesByMonth({ titles }: { titles: Title[] }) {
   );
 }
 
+// ---------- India OTT lists (Ormax / Sacnilk / Netflix India) ----------
+export interface IndiaData {
+  updated: string;
+  sources: { name: string; url: string; note: string }[];
+  lists: {
+    id: string;
+    title: string;
+    period: string;
+    source: string;
+    rows: { rank: number; title: string; language: string; platform: string; viewers: string; weeks?: number }[];
+  }[];
+}
+
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+export function IndiaView({ india, titles }: { india: IndiaData; titles: Title[] }) {
+  const binged = useMemo(() => new Set(titles.map((t) => norm(t.title))), [titles]);
+  return (
+    <>
+      <p className="note">
+        Indian OTT rankings from other sites, shown next to the Binged data. Rows marked <span className="pill">On Binged</span> also appear on a
+        Binged weekly chart. Data as of {india.updated}.
+      </p>
+      <div className="grid">
+        {india.lists.map((list) => (
+          <div className="card span-6" key={list.id} style={{ borderTopColor: COLORS[list.id.length % COLORS.length] }}>
+            <h2>{list.title}</h2>
+            <p className="note">{list.period} · {list.source}</p>
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th><th>Title</th><th>Language</th><th>Platform</th><th>{list.rows[0]?.weeks !== undefined ? "Countries / reach" : "Viewers"}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {list.rows.map((r) => (
+                    <tr key={`${list.id}-${r.rank}`}>
+                      <td>{r.rank}</td>
+                      <td>
+                        {r.title}{" "}
+                        {binged.has(norm(r.title)) && <span className="pill">On Binged</span>}
+                      </td>
+                      <td>{r.language || "—"}</td>
+                      <td>{r.platform}</td>
+                      <td>{r.viewers}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="card">
+        <h2>Sources</h2>
+        <ul className="sources">
+          {india.sources.map((s) => (
+            <li key={s.url}>
+              <a href={s.url} target="_blank" rel="noreferrer">{s.name}</a>
+              <span className="muted"> · {s.note}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  );
+}
+
 // ---------- Weekly charts ----------
 export function WeeklyChartsView({ charts }: { charts: WeeklyChart[] }) {
   const ordered = [...charts].sort((a, b) => b.date.localeCompare(a.date));

@@ -1,0 +1,148 @@
+{
+  "updated": "2026-12-05",
+  "sources": [
+    {
+      "name": "Ormax StreamView: The India OTT Watchlist, Jan-Jun 2026",
+      "url": "https://www.ormaxmedia.com/data/library/TheIndiaOTTWatchlist-OrmaxStreamView-Jan-Jun2026.pdf",
+      "note": "Public PDF. Viewership is estimated from weekly surveys; * = projected lifetime viewership, † = new episodes still releasing."
+    },
+    {
+      "name": "Sacnilk: India's Top 10 Most-Watched Web Series of 2026 (Ormax, Jan-Nov)",
+      "url": "https://www.sacnilk.com/news/indias-top-10-most-watched-web-series-of-2026-feature-no-returning-franchises-as-fresh-stories-take-over-ott",
+      "note": "Republishes Ormax StreamView data for January to November 2026. Language is not given."
+    },
+    {
+      "name": "Sacnilk: Netflix India Top 10 Movies, Feb 23 to Mar 1, 2026",
+      "url": "https://www.sacnilk.com/news/Accused_Starring_Konkona_Sen_Sharma_Tops_Netflix_India_Top_10_Feb_23_to_March_1_Dhurandhar_and_De_De_Pyaar_De_2_Continue_Trending_Streak",
+      "note": "One weekly Netflix India chart. Other weeks were not published as articles, so this is a single snapshot."
+    }
+  ],
+  "lists": [
+    {
+      "id": "hindi-films",
+      "title": "Top Hindi films",
+      "period": "Jan-Jun 2026",
+      "source": "Ormax StreamView",
+      "rows": [
+        { "rank": 1, "title": "Dhurandhar", "language": "Hindi", "platform": "Netflix / JioHotstar", "viewers": "35.2M" },
+        { "rank": 2, "title": "Dhurandhar: The Revenge", "language": "Hindi", "platform": "JioHotstar / Netflix", "viewers": "27.8M*" },
+        { "rank": 3, "title": "Tere Ishk Mein", "language": "Hindi", "platform": "Netflix", "viewers": "12.0M" },
+        { "rank": 4, "title": "Bhooth Bangla", "language": "Hindi", "platform": "Netflix", "viewers": "11.6M*" },
+        { "rank": 5, "title": "Subedaar", "language": "Hindi", "platform": "Amazon Prime Video", "viewers": "11.4M" },
+        { "rank": 6, "title": "Haq", "language": "Hindi", "platform": "Netflix", "viewers": "9.6M" },
+        { "rank": 7, "title": "De De Pyaar De 2", "language": "Hindi", "platform": "Netflix", "viewers": "9.5M" },
+        { "rank": 8, "title": "Border 2", "language": "Hindi", "platform": "Netflix", "viewers": "8.4M" },
+        { "rank": 9, "title": "Kis Kisko Pyaar Karoon 2", "language": "Hindi", "platform": "JioHotstar", "viewers": "8.3M" },
+        { "rank": 10, "title": "Maa Behen", "language": "Hindi", "platform": "Netflix", "viewers": "7.1M" }
+      ]
+    },
+    {
+      "id": "regional-films",
+      "title": "Top non-Hindi Indian films",
+      "period": "Jan-Jun 2026",
+      "source": "Ormax StreamView",
+      "rows": [
+        { "rank": 1, "title": "The RajaSaab", "language": "Telugu", "platform": "JioHotstar", "viewers": "17.5M" },
+        { "rank": 2, "title": "Dridam", "language": "Malayalam", "platform": "JioHotstar / Aha", "viewers": "8.5M" },
+        { "rank": 3, "title": "Ugly Story", "language": "Telugu", "platform": "JioHotstar / Amazon Prime Video", "viewers": "8.1M" },
+        { "rank": 4, "title": "Vaazha 2", "language": "Malayalam", "platform": "JioHotstar", "viewers": "7.8M" },
+        { "rank": 5, "title": "Sarvam Maya", "language": "Malayalam", "platform": "JioHotstar", "viewers": "7.0M" },
+        { "rank": 6, "title": "Drishyam 3", "language": "Malayalam", "platform": "Amazon Prime Video", "viewers": "6.9M*" },
+        { "rank": 7, "title": "Blast", "language": "Tamil", "platform": "Netflix", "viewers": "6.8M*" },
+        { "rank": 8, "title": "Akhanda 2", "language": "Telugu", "platform": "Netflix", "viewers": "6.6M" },
+        { "rank": 9, "title": "Arjun Son of Vyjayanthi", "language": "Telugu", "platform": "YouTube", "viewers": "6.5M" },
+        { "rank": 10, "title": "Behan Ho To Aisi", "language": "Bhojpuri", "platform": "YouTube", "viewers": "6.2M" }
+      ]
+    },
+    {
+      "id": "hindi-series",
+      "title": "Top Hindi web series",
+      "period": "Jan-Jun 2026",
+      "source": "Ormax StreamView",
+      "rows": [
+        { "rank": 1, "title": "Made In India: A Titan Story", "language": "Hindi", "platform": "Amazon MX Player", "viewers": "17.8M*" },
+        { "rank": 2, "title": "Chiraiya", "language": "Hindi", "platform": "JioHotstar", "viewers": "16.3M" },
+        { "rank": 3, "title": "Taskaree: The Smuggler's Web", "language": "Hindi", "platform": "Netflix", "viewers": "14.2M" },
+        { "rank": 4, "title": "Thukra Ke Mera Pyaar S2", "language": "Hindi", "platform": "JioHotstar", "viewers": "12.6M*" },
+        { "rank": 5, "title": "Matka King", "language": "Hindi", "platform": "Amazon Prime Video", "viewers": "12.1M" },
+        { "rank": 6, "title": "Gram Chikitsalay S2", "language": "Hindi", "platform": "Amazon Prime Video", "viewers": "10.2M*" },
+        { "rank": 7, "title": "Aspirants S3", "language": "Hindi", "platform": "Amazon Prime Video", "viewers": "9.7M" },
+        { "rank": 8, "title": "Ab Hoga Hisaab", "language": "Hindi", "platform": "Amazon MX Player", "viewers": "9.3M*" },
+        { "rank": 9, "title": "Inspector Avinash S2", "language": "Hindi", "platform": "JioHotstar", "viewers": "9.2M" },
+        { "rank": 10, "title": "Raakh", "language": "Hindi", "platform": "Amazon Prime Video", "viewers": "9.0M*" }
+      ]
+    },
+    {
+      "id": "regional-series",
+      "title": "Top non-Hindi web series",
+      "period": "Jan-Jun 2026",
+      "source": "Ormax StreamView",
+      "rows": [
+        { "rank": 1, "title": "Kohrra S2", "language": "Punjabi", "platform": "Netflix", "viewers": "7.0M" },
+        { "rank": 2, "title": "Save The Tigers S3", "language": "Telugu", "platform": "JioHotstar", "viewers": "6.3M*" },
+        { "rank": 3, "title": "LBW: Love Beyond Wicket", "language": "Tamil", "platform": "JioHotstar", "viewers": "6.0M*" },
+        { "rank": 4, "title": "Kaattaan", "language": "Tamil", "platform": "JioHotstar", "viewers": "5.7M" },
+        { "rank": 5, "title": "Resort", "language": "Tamil", "platform": "JioHotstar", "viewers": "4.5M*" },
+        { "rank": 6, "title": "Vikram on Duty", "language": "Telugu", "platform": "JioHotstar", "viewers": "4.3M" },
+        { "rank": 7, "title": "Police Police", "language": "Tamil", "platform": "JioHotstar", "viewers": "4.0M" },
+        { "rank": 8, "title": "Secret Stories: Roslin", "language": "Malayalam", "platform": "JioHotstar", "viewers": "3.9M" },
+        { "rank": 9, "title": "Batchmates", "language": "Telugu", "platform": "JioHotstar", "viewers": "3.7M" },
+        { "rank": 10, "title": "Pharma", "language": "Malayalam", "platform": "JioHotstar", "viewers": "3.2M" }
+      ]
+    },
+    {
+      "id": "hindi-reality",
+      "title": "Top Hindi reality shows",
+      "period": "Jan-Jun 2026",
+      "source": "Ormax StreamView",
+      "rows": [
+        { "rank": 1, "title": "India's Got Latent S2", "language": "Hindi", "platform": "YouTube / Netflix", "viewers": "38.5M*" },
+        { "rank": 2, "title": "Laughter Chefs S3", "language": "Hindi", "platform": "JioHotstar", "viewers": "14.1M†" },
+        { "rank": 3, "title": "The 50", "language": "Hindi", "platform": "JioHotstar", "viewers": "13.3M" },
+        { "rank": 4, "title": "The Great Indian Kapil Show S4", "language": "Hindi", "platform": "Netflix", "viewers": "10.4M*" },
+        { "rank": 5, "title": "Splitsvilla X6", "language": "Hindi", "platform": "JioHotstar", "viewers": "9.9M" },
+        { "rank": 6, "title": "Indian Idol S16", "language": "Hindi", "platform": "Sony LIV", "viewers": "9.8M†" },
+        { "rank": 7, "title": "Lock Upp", "language": "Hindi", "platform": "Netflix", "viewers": "8.2M*" },
+        { "rank": 8, "title": "Shark Tank India S5", "language": "Hindi", "platform": "Sony LIV", "viewers": "6.0M" },
+        { "rank": 9, "title": "Wheel Of Fortune", "language": "Hindi", "platform": "Sony LIV", "viewers": "5.2M" },
+        { "rank": 10, "title": "Battleground S2", "language": "Hindi", "platform": "Amazon MX Player", "viewers": "5.1M" }
+      ]
+    },
+    {
+      "id": "top-web-series-jan-nov",
+      "title": "Most-watched web series, Jan-Nov 2026",
+      "period": "Jan-Nov 2026",
+      "source": "Ormax StreamView (via Sacnilk)",
+      "rows": [
+        { "rank": 1, "title": "Pritam and Pedro", "language": "", "platform": "JioHotstar", "viewers": "23.5M" },
+        { "rank": 2, "title": "Made In India: A Titan Story", "language": "", "platform": "Prime Video", "viewers": "16.7M" },
+        { "rank": 3, "title": "Chiraiya", "language": "", "platform": "JioHotstar", "viewers": "16.3M" },
+        { "rank": 4, "title": "Waiting Hai", "language": "", "platform": "Prime Video", "viewers": "15.6M*" },
+        { "rank": 5, "title": "Operation Safed Sagar", "language": "", "platform": "Netflix", "viewers": "14.5M*" },
+        { "rank": 6, "title": "Taskaree: The Smuggler's Web", "language": "", "platform": "Netflix", "viewers": "14.2M" },
+        { "rank": 7, "title": "Musafir Café", "language": "", "platform": "Netflix", "viewers": "13.9M" },
+        { "rank": 8, "title": "Adarsh Baal Vidyalaya", "language": "", "platform": "Prime Video", "viewers": "12.4M" },
+        { "rank": 9, "title": "Matka King", "language": "", "platform": "Prime Video", "viewers": "12.1M" },
+        { "rank": 10, "title": "Hunkkaar: The Roar", "language": "", "platform": "JioHotstar", "viewers": "10.4M" }
+      ]
+    },
+    {
+      "id": "netflix-india-week",
+      "title": "Netflix India top movies, Feb 23 to Mar 1, 2026",
+      "period": "Feb 23 - Mar 1, 2026",
+      "source": "Sacnilk",
+      "rows": [
+        { "rank": 1, "title": "Accused", "language": "Hindi", "platform": "Netflix", "viewers": "72 countries", "weeks": 1 },
+        { "rank": 2, "title": "Dhurandhar", "language": "Hindi", "platform": "Netflix", "viewers": "11 countries", "weeks": 5 },
+        { "rank": 3, "title": "Chatha Pacha", "language": "Malayalam", "platform": "Netflix", "viewers": "7 countries", "weeks": 2 },
+        { "rank": 4, "title": "Tere Ishk Mein", "language": "Hindi", "platform": "Netflix", "viewers": "5 countries", "weeks": 6 },
+        { "rank": 5, "title": "Firebreak", "language": "Hindi/Intl", "platform": "Netflix", "viewers": "91 countries", "weeks": 1 },
+        { "rank": 6, "title": "Anaganaga Oka Raju", "language": "Telugu", "platform": "Netflix", "viewers": "India only", "weeks": 3 },
+        { "rank": 7, "title": "Dum Laga Ke Haisha", "language": "Hindi", "platform": "Netflix", "viewers": "3 countries", "weeks": 3 },
+        { "rank": 8, "title": "Thalaivar Thambi Thalaimaiyil (TTT)", "language": "Tamil", "platform": "Netflix", "viewers": "2 countries", "weeks": 3 },
+        { "rank": 9, "title": "Padmaavat", "language": "Hindi", "platform": "Netflix", "viewers": "7 countries", "weeks": 1 },
+        { "rank": 10, "title": "De De Pyaar De 2", "language": "Hindi", "platform": "Netflix", "viewers": "3 countries", "weeks": 8 }
+      ]
+    }
+  ]
+}

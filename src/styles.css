@@ -81,3 +81,6 @@ tbody tr:hover { background: #fff0f7; }
 .note { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
 .month-card h2 { display: flex; align-items: center; gap: 10px; }
 footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 0 28px; }
+.sources { margin: 0; padding-left: 18px; line-height: 1.8; }
+.sources a { color: var(--purple); font-weight: 600; }
+.muted { color: var(--muted); font-size: 13px; }
