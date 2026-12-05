@@ -108,5 +108,5 @@ tr.history td { background: #fbf9ff; }
 /* upcoming and digest */
 .digest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .digest-grid h3 { margin-top: 14px; }
-.digest-text { width: 100%; font-family: ui-monospace, monospace; font-size: 13px; border: 1px solid #d9cff0; border-radius: 8px; padding: 10px; }
+.digest-text { box-sizing: border-box; display: block; max-width: 100%; width: 100%; font-family: ui-monospace, monospace; font-size: 13px; border: 1px solid #d9cff0; border-radius: 8px; padding: 10px; }
 @media (max-width: 700px) { .digest-grid { grid-template-columns: 1fr; } }
