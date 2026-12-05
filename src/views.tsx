@@ -181,6 +181,7 @@ export function TitlesTable({ titles }: { titles: Title[] }) {
             <tr>
               <th onClick={() => sortBy("title")}>Title{arrow("title")}</th>
               <th onClick={() => sortBy("type")}>Type{arrow("type")}</th>
+              <th>Language</th>
               <th onClick={() => sortBy("iso")}>Released{arrow("iso")}</th>
               <th>Day</th>
               <th onClick={() => sortBy("platform")}>Platform{arrow("platform")}</th>
@@ -193,6 +194,7 @@ export function TitlesTable({ titles }: { titles: Title[] }) {
               <tr key={t.key}>
                 <td>{t.title}</td>
                 <td><span className={`tag ${t.isSeries ? "series" : "movie"}`}>{t.isSeries ? "Series" : "Movie"}</span></td>
+                <td>{t.languages.length ? t.languages.join(", ") : "Not listed"}</td>
                 <td>{t.release}</td>
                 <td>{t.day ?? "—"}</td>
                 <td>{t.platforms.join(" / ")}</td>
@@ -226,12 +228,12 @@ export function MoviesByMonth({ titles }: { titles: Title[] }) {
           <div className="table-wrap">
             <table>
               <thead>
-                <tr><th>Title</th><th>Released</th><th>Day</th><th>Platform</th><th>Weeks</th><th>Best rank</th></tr>
+                <tr><th>Title</th><th>Language</th><th>Released</th><th>Day</th><th>Platform</th><th>Weeks</th><th>Best rank</th></tr>
               </thead>
               <tbody>
                 {items.map((t) => (
                   <tr key={t.key}>
-                    <td>{t.title}</td><td>{t.release}</td><td>{t.day ?? "—"}</td>
+                    <td>{t.title}</td><td>{t.languages.length ? t.languages.join(", ") : "Not listed"}</td><td>{t.release}</td><td>{t.day ?? "—"}</td>
                     <td>{t.platforms.join(" / ")}</td><td>{t.weeks}</td><td>{t.bestRank}</td>
                   </tr>
                 ))}

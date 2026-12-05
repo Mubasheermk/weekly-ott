@@ -25,6 +25,7 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>("dashboard");
   const [india, setIndia] = useState<IndiaData | null>(null);
+  const [languages, setLanguages] = useState<Record<string, string[]>>({});
 
   useEffect(() => {
     Promise.all([
@@ -42,13 +43,17 @@ export default function App() {
         setMeta(m);
       })
       .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
+    fetch(`${BASE}data/languages.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => setLanguages(d?.titles ?? {}))
+      .catch(() => setLanguages({}));
     fetch(`${BASE}data/india-ott.json`)
       .then((r) => (r.ok ? (r.json() as Promise<IndiaData>) : null))
       .then((d) => setIndia(d))
       .catch(() => setIndia(null));
   }, []);
 
-  const titles = useMemo(() => (charts ? buildTitles(charts) : []), [charts]);
+  const titles = useMemo(() => (charts ? buildTitles(charts, languages) : []), [charts, languages]);
 
   if (error) return <div className="status">Could not load data. {error}</div>;
   if (!charts) return <div className="status">Loading…</div>;

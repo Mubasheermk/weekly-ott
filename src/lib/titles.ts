@@ -22,6 +22,7 @@ export interface Title {
   bestRank: number;
   chartDates: string[];
   isSeries: boolean;
+  languages: string[]; // from Binged; empty when not listed
 }
 
 const MONTHS: Record<string, string> = {
@@ -44,7 +45,14 @@ export function parseRelease(s: string): { iso: string; month: string; day: stri
 // Titles with a season or part marker are treated as series; everything else as movies
 const SERIES_RE = /\b(Season|S\d+)\b|\bPart \d\b|\bSeries\b/i;
 
-export function buildTitles(charts: WeeklyChart[]): Title[] {
+export function normTitle(s: string): string {
+  return s.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+export function buildTitles(
+  charts: WeeklyChart[],
+  languages: Record<string, string[]> = {},
+): Title[] {
   const groups = new Map<string, Title>();
   for (const chart of charts) {
     for (const e of chart.entries) {
@@ -64,6 +72,7 @@ export function buildTitles(charts: WeeklyChart[]): Title[] {
           bestRank: e.rank,
           chartDates: [],
           isSeries: SERIES_RE.test(e.title),
+          languages: languages[normTitle(e.title)] ?? [],
         };
         groups.set(key, t);
       }
