@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { buildTitles, type WeeklyChart } from "./lib/titles";
 import {
   Dashboard, DigestView, IndiaView, MoviesByMonth, SearchView, TitlesTable, TrendingView, UpcomingView, WeeklyChartsView,
-  type BingedExtras, type IndiaData, type UpcomingData,
+  type BingedExtras, type CinemaData, type IndiaData, type UpcomingData, CinemasView,
 } from "./views";
 
 interface Meta {
@@ -11,7 +11,7 @@ interface Meta {
   chartCount: number;
 }
 
-type Tab = "dashboard" | "titles" | "movies" | "charts" | "india" | "upcoming" | "trending" | "digest" | "search";
+type Tab = "dashboard" | "titles" | "movies" | "charts" | "india" | "upcoming" | "trending" | "cinemas" | "digest" | "search";
 const TABS: { id: Tab; label: string }[] = [
   { id: "dashboard", label: "Dashboard" },
   { id: "titles", label: "All titles" },
@@ -20,6 +20,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "india", label: "India OTT" },
   { id: "upcoming", label: "Upcoming" },
   { id: "trending", label: "Trending" },
+  { id: "cinemas", label: "In cinemas" },
   { id: "digest", label: "Digest" },
   { id: "search", label: "Search" },
 ];
@@ -36,6 +37,7 @@ export default function App() {
   const [languagesUpdated, setLanguagesUpdated] = useState<string | null>(null);
   const [upcoming, setUpcoming] = useState<UpcomingData | null>(null);
   const [extras, setExtras] = useState<BingedExtras | null>(null);
+  const [cinemas, setCinemas] = useState<CinemaData | null>(null);
 
   useEffect(() => {
     Promise.all([
@@ -60,6 +62,10 @@ export default function App() {
         setLanguagesUpdated(d?.updated ?? null);
       })
       .catch(() => setLanguages({}));
+    fetch(`${BASE}data/cinemas.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<CinemaData>) : null))
+      .then((d) => setCinemas(d))
+      .catch(() => setCinemas(null));
     fetch(`${BASE}data/binged-extras.json`)
       .then((r) => (r.ok ? (r.json() as Promise<BingedExtras>) : null))
       .then((d) => setExtras(d))
@@ -118,6 +124,8 @@ export default function App() {
           (upcoming ? <UpcomingView upcoming={upcoming} /> : <div className="status">Upcoming data not available.</div>)}
         {tab === "trending" &&
           (extras ? <TrendingView extras={extras} titles={titles} /> : <div className="status">Trending data not available.</div>)}
+        {tab === "cinemas" &&
+          (cinemas ? <CinemasView cinemas={cinemas} /> : <div className="status">Cinema data not available.</div>)}
         {tab === "digest" && <DigestView charts={charts} upcoming={upcoming} />}
         {tab === "search" && <SearchView titles={titles} india={india} />}
         {tab === "india" &&

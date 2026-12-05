@@ -1,0 +1,106 @@
+{
+  "updated": "2026-12-05",
+  "note": "Releases for the 3 and 4 December 2026 weekend, from one article. Not a full list of films still playing; check a ticketing site for showtimes.",
+  "sources": [
+    {
+      "name": "Hollywood Reporter India: In Cinemas This Week",
+      "url": "https://www.hollywoodreporterindia.com/features/insight/in-cinemas-this-week-maatrubhumi-may-war-rest-in-peace-eetha-train-and-more",
+      "note": "article dated 30 Nov 2026; languages and releases"
+    },
+    {
+      "name": "Daily Jagran: 5 movies hitting Indian theatres on December 4",
+      "url": "https://www.thedailyjagran.com/entertainment/news/5-movies-hitting-indian-theatres-on-december-4-from-salman-khan-maatrubhumi-to-shraddha-kapoor-eetha-and-more-10338286",
+      "note": "directors and cast for some films"
+    }
+  ],
+  "films": [
+    {
+      "title": "Maatrubhumi: May War Rest in Peace",
+      "language": "Hindi",
+      "release": "04 Dec 2026",
+      "director": "Apoorva Lakhia",
+      "cast": "Salman Khan, Chitrangada Singh",
+      "note": "War drama based on the 2020 Galwan Valley clashes"
+    },
+    {
+      "title": "Eetha",
+      "language": "Hindi",
+      "release": "04 Dec 2026",
+      "director": "Laxman Utekar",
+      "cast": "Shraddha Kapoor, Randeep Hooda, Nana Patekar",
+      "note": "Period drama; Shraddha Kapoor plays Marathi folk artist Vithabai Narayangaonkar"
+    },
+    {
+      "title": "3 Monkeys",
+      "language": "Hindi",
+      "release": "04 Dec 2026",
+      "director": "Abbas Alibhai Burmawalla",
+      "cast": "Arjun Rampal, Vishal Jethwa, Priya Prakash Varrier",
+      "note": "Heist thriller"
+    },
+    {
+      "title": "Bokshi",
+      "language": "Multilingual",
+      "release": "04 Dec 2026",
+      "director": "Bhargav Saikia",
+      "cast": "",
+      "note": "Folk horror and debut feature; a teenager visits a prehistoric site with her history teacher"
+    },
+    {
+      "title": "Train",
+      "language": "Tamil",
+      "release": "04 Dec 2026",
+      "director": "Mysskin",
+      "cast": "Vijay Sethupathi",
+      "note": "Hostage-rescue story on a moving train; Mysskin's return after six years"
+    },
+    {
+      "title": "Makkal Kaavalan",
+      "language": "Tamil",
+      "release": "04 Dec 2026",
+      "director": "Santhosh Kumar",
+      "cast": "Manikandan",
+      "note": "Action thriller; Manikandan plays a police officer"
+    },
+    {
+      "title": "Hello Kadhal",
+      "language": "Tamil",
+      "release": "04 Dec 2026",
+      "director": "Nikhil Muraly",
+      "cast": "",
+      "note": "Romance comedy about three strangers"
+    },
+    {
+      "title": "Vrushakarma",
+      "language": "Telugu",
+      "release": "04 Dec 2026",
+      "director": "Karthik Varma Dandu",
+      "cast": "Naga Chaitanya, Meenakshi Chaudhary, Jayaram, Sparsh Shrivastava",
+      "note": "Mythological thriller with a supernatural threat"
+    },
+    {
+      "title": "Alias Rukmini",
+      "language": "Telugu",
+      "release": "04 Dec 2026",
+      "director": "Murali Kanth Devasoth",
+      "cast": "Nithiin, Aafiya Sayed",
+      "note": "Stenographer who secretly writes books under a pen name"
+    },
+    {
+      "title": "Mayan: Chapter 1",
+      "language": "Malayalam",
+      "release": "03 Dec 2026",
+      "director": "Jithin K. Jose",
+      "cast": "Jayasurya",
+      "note": "Mystery thriller; a police officer investigates a remote settlement"
+    },
+    {
+      "title": "Many Many Happy Returns",
+      "language": "Malayalam",
+      "release": "04 Dec 2026",
+      "director": "Ahammed Khabeer",
+      "cast": "Kalidas Jayaram",
+      "note": "Romantic comedy"
+    }
+  ]
+}

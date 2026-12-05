@@ -117,3 +117,8 @@ tr.history td { background: #fbf9ff; }
 .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .modal-head h2 { margin: 0; }
 .tags-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+
+/* in cinemas */
+.cinema-list { list-style: none; padding: 0; margin: 0; }
+.cinema-list li { padding: 10px 0; border-bottom: 1px dashed #e4dcf5; }
+.cinema-list li:last-child { border-bottom: none; }

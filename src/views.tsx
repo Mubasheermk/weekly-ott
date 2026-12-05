@@ -720,3 +720,49 @@ export function DigestView({ charts, upcoming }: { charts: WeeklyChart[]; upcomi
     </div>
   );
 }
+
+// ---------- Now in cinemas (Indian language films) ----------
+export interface CinemaData {
+  updated: string;
+  note: string;
+  sources: { name: string; url: string; note: string }[];
+  films: { title: string; language: string; release: string; director: string; cast: string; note: string }[];
+}
+
+export function CinemasView({ cinemas }: { cinemas: CinemaData }) {
+  const groups = new Map<string, CinemaData["films"]>();
+  for (const f of cinemas.films) groups.set(f.language, [...(groups.get(f.language) ?? []), f]);
+  return (
+    <>
+      <p className="note">{cinemas.note} Data as of {cinemas.updated}.</p>
+      <div className="grid">
+        {[...groups.entries()].map(([lang, films]) => (
+          <div className="card span-6" key={lang} style={{ borderTopColor: COLORS[lang.length % COLORS.length] }}>
+            <h2>{lang} <span className="pill">{films.length} film{films.length > 1 ? "s" : ""}</span></h2>
+            <ul className="cinema-list">
+              {films.map((f) => (
+                <li key={f.title}>
+                  <strong>{f.title}</strong> <span className="muted">· {f.release}</span>
+                  {f.director && <div className="muted">Director: {f.director}</div>}
+                  {f.cast && <div className="muted">Cast: {f.cast}</div>}
+                  {f.note && <div>{f.note}</div>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="card">
+        <h2>Sources</h2>
+        <ul className="sources">
+          {cinemas.sources.map((s) => (
+            <li key={s.url}>
+              <a href={s.url} target="_blank" rel="noreferrer">{s.name}</a>
+              <span className="muted"> · {s.note}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  );
+}
