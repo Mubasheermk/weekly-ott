@@ -104,3 +104,9 @@ tr.history td { background: #fbf9ff; }
 .fresh strong { font-size: 16px; }
 .fresh.stale { border-color: #f5a524; background: #fff8e8; }
 .fresh.ok { border-color: #bbe5c9; background: #f3fbf6; }
+
+/* upcoming and digest */
+.digest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.digest-grid h3 { margin-top: 14px; }
+.digest-text { width: 100%; font-family: ui-monospace, monospace; font-size: 13px; border: 1px solid #d9cff0; border-radius: 8px; padding: 10px; }
+@media (max-width: 700px) { .digest-grid { grid-template-columns: 1fr; } }

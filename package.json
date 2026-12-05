@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "node scripts/make-feed.mjs && tsc --noEmit && vite build",
     "preview": "vite preview",
     "add-chart": "node scripts/add-chart.mjs"
   },

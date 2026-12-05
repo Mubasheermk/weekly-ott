@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { buildTitles, type WeeklyChart } from "./lib/titles";
-import { Dashboard, IndiaView, MoviesByMonth, SearchView, TitlesTable, WeeklyChartsView, type IndiaData } from "./views";
+import {
+  Dashboard, DigestView, IndiaView, MoviesByMonth, SearchView, TitlesTable, UpcomingView, WeeklyChartsView,
+  type IndiaData, type UpcomingData,
+} from "./views";
 
 interface Meta {
   lastChecked: string;
@@ -8,13 +11,15 @@ interface Meta {
   chartCount: number;
 }
 
-type Tab = "dashboard" | "titles" | "movies" | "charts" | "india" | "search";
+type Tab = "dashboard" | "titles" | "movies" | "charts" | "india" | "upcoming" | "digest" | "search";
 const TABS: { id: Tab; label: string }[] = [
   { id: "dashboard", label: "Dashboard" },
   { id: "titles", label: "All titles" },
   { id: "movies", label: "Movies by month" },
   { id: "charts", label: "Weekly charts" },
   { id: "india", label: "India OTT" },
+  { id: "upcoming", label: "Upcoming" },
+  { id: "digest", label: "Digest" },
   { id: "search", label: "Search" },
 ];
 
@@ -28,6 +33,7 @@ export default function App() {
   const [india, setIndia] = useState<IndiaData | null>(null);
   const [languages, setLanguages] = useState<Record<string, string[]>>({});
   const [languagesUpdated, setLanguagesUpdated] = useState<string | null>(null);
+  const [upcoming, setUpcoming] = useState<UpcomingData | null>(null);
 
   useEffect(() => {
     Promise.all([
@@ -52,6 +58,10 @@ export default function App() {
         setLanguagesUpdated(d?.updated ?? null);
       })
       .catch(() => setLanguages({}));
+    fetch(`${BASE}data/upcoming.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<UpcomingData>) : null))
+      .then((d) => setUpcoming(d))
+      .catch(() => setUpcoming(null));
     fetch(`${BASE}data/india-ott.json`)
       .then((r) => (r.ok ? (r.json() as Promise<IndiaData>) : null))
       .then((d) => setIndia(d))
@@ -88,6 +98,9 @@ export default function App() {
         {tab === "titles" && <TitlesTable titles={titles} charts={charts} />}
         {tab === "movies" && <MoviesByMonth titles={titles} />}
         {tab === "charts" && <WeeklyChartsView charts={charts} />}
+        {tab === "upcoming" &&
+          (upcoming ? <UpcomingView upcoming={upcoming} /> : <div className="status">Upcoming data not available.</div>)}
+        {tab === "digest" && <DigestView charts={charts} upcoming={upcoming} />}
         {tab === "search" && <SearchView titles={titles} india={india} />}
         {tab === "india" &&
           (india ? <IndiaView india={india} titles={titles} /> : <div className="status">India OTT data not available.</div>)}

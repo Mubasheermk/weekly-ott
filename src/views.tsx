@@ -537,3 +537,107 @@ export function SearchView({ titles, india }: { titles: Title[]; india: IndiaDat
     </>
   );
 }
+
+// ---------- Upcoming releases ----------
+export interface UpcomingData {
+  updated: string;
+  source: string;
+  items: { title: string; date: string | null; iso: string | null; kind: string; languages: string[]; genres: string }[];
+}
+
+export function UpcomingView({ upcoming }: { upcoming: UpcomingData }) {
+  const sorted = [...upcoming.items].sort(
+    (a, b) => (a.iso ?? "9999").localeCompare(b.iso ?? "9999") || a.title.localeCompare(b.title),
+  );
+  return (
+    <>
+      <p className="note">
+        Upcoming on Binged&apos;s streaming-soon list, as of {upcoming.updated}. Titles without a date appear last.
+      </p>
+      <div className="card">
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Release</th><th>Title</th><th>Type</th><th>Language</th><th>Genres</th></tr></thead>
+            <tbody>
+              {sorted.map((u) => (
+                <tr key={u.title}>
+                  <td>{u.date ?? "Not listed"}</td>
+                  <td>{u.title}</td>
+                  <td><span className={`tag ${u.kind === "Series" ? "series" : "movie"}`}>{u.kind}</span></td>
+                  <td>{u.languages.length ? u.languages.join(", ") : "Not listed"}</td>
+                  <td>{u.genres || "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </>
+  );
+}
+
+// ---------- Weekly digest ----------
+export function DigestView({ charts, upcoming }: { charts: WeeklyChart[]; upcoming: UpcomingData | null }) {
+  const ordered = [...charts].sort((a, b) => b.date.localeCompare(a.date));
+  const latest = ordered[0];
+  const prev = ordered[1];
+  if (!latest) return <div className="status">No chart data.</div>;
+
+  const prevRank = (title: string) =>
+    prev?.entries.find((x) => normTitle(x.title) === normTitle(title))?.rank;
+  const newEntries = prev ? latest.entries.filter((e) => prevRank(e.title) === undefined) : [];
+  const climbers = prev
+    ? latest.entries
+        .map((e) => ({ title: e.title, rank: e.rank, gain: (prevRank(e.title) ?? 0) - e.rank }))
+        .filter((x) => prevRank(x.title) !== undefined && x.gain > 0)
+        .sort((a, b) => b.gain - a.gain)
+        .slice(0, 3)
+    : [];
+  const today = new Date().toISOString().slice(0, 10);
+  const horizon = new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
+  const soon = (upcoming?.items ?? [])
+    .filter((u) => u.iso && u.iso >= today && u.iso <= horizon)
+    .sort((a, b) => (a.iso ?? "").localeCompare(b.iso ?? ""));
+
+  const lines: string[] = [
+    `Binged weekly digest, chart of ${latest.date}`,
+    "",
+    "Top 3 on this chart:",
+    ...latest.entries.slice(0, 3).map((e) => `  #${e.rank} ${e.title} (${e.platform})`),
+    "",
+    prev ? `New this week (${newEntries.length}):` : "New this week: starts from the second chart.",
+    ...newEntries.map((e) => `  ${e.title} (${e.platform})`),
+    "",
+    "Biggest climbers:",
+    ...(climbers.length ? climbers.map((c) => `  ${c.title}: up ${c.gain} to #${c.rank}`) : ["  None"]),
+    "",
+    "Coming in the next 14 days:",
+    ...(soon.length ? soon.map((u) => `  ${u.date} ${u.title} (${u.kind})`) : ["  Nothing dated yet"]),
+  ];
+  const text = lines.join("\n");
+
+  return (
+    <div className="card digest">
+      <h2>Digest for the chart of {latest.date}</h2>
+      <div className="digest-grid">
+        <div>
+          <h3>Top 3</h3>
+          <ol className="top">
+            {latest.entries.slice(0, 3).map((e) => <li key={e.rank}><span className="name">{e.title}</span><span className="pill">{e.platform}</span></li>)}
+          </ol>
+          <h3>New this week {prev && <span className="pill">{newEntries.length}</span>}</h3>
+          <ul>{newEntries.length ? newEntries.map((e) => <li key={e.title}>{e.title}</li>) : <li className="muted">None</li>}</ul>
+        </div>
+        <div>
+          <h3>Biggest climbers</h3>
+          <ul>{climbers.length ? climbers.map((c) => <li key={c.title}>{c.title}: up {c.gain} to #{c.rank}</li>) : <li className="muted">None</li>}</ul>
+          <h3>Coming in the next 14 days</h3>
+          <ul>{soon.length ? soon.map((u) => <li key={u.title}>{u.date}: {u.title}</li>) : <li className="muted">Nothing dated yet</li>}</ul>
+        </div>
+      </div>
+      <h3>Plain text, for email or chat</h3>
+      <textarea readOnly rows={12} value={text} className="digest-text" />
+      <button className="btn" onClick={() => navigator.clipboard?.writeText(text)}>Copy text</button>
+    </div>
+  );
+}
