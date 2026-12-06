@@ -131,6 +131,35 @@
       "Hindi",
       "Malayalam",
       "Kannada"
+    ],
+    "avengersendgameencore": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "dorothy": [
+      "Tamil",
+      "Telugu",
+      "Malayalam",
+      "Kannada",
+      "Hindi"
+    ],
+    "donttroublethetrouble": [
+      "Telugu",
+      "Tamil",
+      "Malayalam"
+    ],
+    "gajabraat": [
+      "Hindi",
+      "English"
+    ],
+    "theparadise": [
+      "Telugu",
+      "Tamil",
+      "Kannada",
+      "Malayalam",
+      "Hindi"
     ]
   },
   "updated": "2026-12-05"
