@@ -1,238 +1,73 @@
 {
-  "updated": "2026-12-05",
-  "source": "binged.com streaming-soon list",
+  "updated": "2026-12-06",
+  "source": "Binged streaming-premiere-dates, Streaming Soon view (?mode=streaming-soon)",
   "items": [
     {
       "title": "Only Murders in the Building Season 6",
       "date": "08 Dec 2026",
       "iso": "2026-12-08",
       "kind": "Series",
+      "platform": "Jio Hotstar",
       "languages": [
         "English"
       ],
-      "genres": "Comedy, Mystery, Crime",
-      "platform": "Jio Hotstar"
+      "genres": "Comedy, Mystery, Crime"
     },
     {
       "title": "Maxton Hall – The World Between Us Season 3",
       "date": "09 Dec 2026",
       "iso": "2026-12-09",
       "kind": "Series",
+      "platform": "Amazon",
       "languages": [
         "German"
       ],
-      "genres": "Drama",
-      "platform": "Amazon"
+      "genres": "Drama"
     },
     {
       "title": "Dr. Hassan",
       "date": "11 Dec 2026",
       "iso": "2026-12-11",
       "kind": "Series",
+      "platform": "Jio Hotstar",
       "languages": [
         "Hindi"
       ],
-      "genres": "Drama",
-      "platform": "Jio Hotstar"
+      "genres": "Drama"
     },
     {
       "title": "Chor Nikal Ke Bhaga 2",
       "date": "17 Dec 2026",
       "iso": "2026-12-17",
       "kind": "Film",
+      "platform": "Netflix",
       "languages": [
         "Hindi"
       ],
-      "genres": "Action",
-      "platform": "Netflix"
+      "genres": "Action"
     },
     {
       "title": "Emily in Paris Season 6",
       "date": "24 Dec 2026",
       "iso": "2026-12-24",
       "kind": "Series",
+      "platform": "Netflix",
       "languages": [
         "English",
         "French"
       ],
-      "genres": "Drama, ComedyEnglish,",
-      "platform": "Netflix"
+      "genres": "Drama, Comedy"
     },
     {
       "title": "Harry Potter",
       "date": "25 Dec 2026",
       "iso": "2026-12-25",
       "kind": "Series",
+      "platform": "Jio Hotstar",
       "languages": [
         "English"
       ],
-      "genres": "Sci-Fi & Fantasy, Action & Adventure, Family",
-      "platform": "Jio Hotstar"
-    },
-    {
-      "title": "Neuromancer",
-      "date": "22 Jan 2027",
-      "iso": "2027-01-22",
-      "kind": "Series",
-      "languages": [
-        "English"
-      ],
-      "genres": "Sci-Fi & Fantasy, Mystery",
-      "platform": "Apple TV+"
-    },
-    {
-      "title": "AGS28",
-      "date": null,
-      "iso": null,
-      "kind": "Film",
-      "languages": [
-        "Kannada",
-        "Malayalam",
-        "Tamil",
-        "Telugu",
-        "Hindi"
-      ],
-      "genres": "Action, DramaKannada, Malayalam, Tamil, Telugu,",
-      "platform": "Netflix"
-    },
-    {
-      "title": "Alias Rukmini",
-      "date": null,
-      "iso": null,
-      "kind": "Film",
-      "languages": [
-        "Telugu"
-      ],
-      "genres": "Romance, Drama",
-      "platform": null
-    },
-    {
-      "title": "An Ordinary Man",
-      "date": null,
-      "iso": null,
-      "kind": "Film",
-      "languages": [
-        "Tamil",
-        "Telugu",
-        "Kannada",
-        "Malayalam",
-        "Hindi"
-      ],
-      "genres": "Comedy, DramaTamil, Telugu, Kannada, Malayalam,",
-      "platform": "Netflix"
-    },
-    {
-      "title": "Apsara",
-      "date": null,
-      "iso": null,
-      "kind": "Series",
-      "languages": [
-        "Tamil"
-      ],
-      "genres": "Drama",
-      "platform": "Aha Video"
-    },
-    {
-      "title": "Ayyapan",
-      "date": null,
-      "iso": null,
-      "kind": "Series",
-      "languages": [],
-      "genres": "Animation",
-      "platform": "ZEE5"
-    },
-    {
-      "title": "Bitcoin Scam",
-      "date": null,
-      "iso": null,
-      "kind": "Series",
-      "languages": [
-        "Kannada"
-      ],
-      "genres": "Crime",
-      "platform": "ZEE5"
-    },
-    {
-      "title": "Black Warrant Season 2",
-      "date": null,
-      "iso": null,
-      "kind": "Series",
-      "languages": [
-        "Hindi"
-      ],
-      "genres": "Crime",
-      "platform": "Netflix"
-    },
-    {
-      "title": "Call Me Bae Season 2",
-      "date": null,
-      "iso": null,
-      "kind": "Series",
-      "languages": [
-        "Hindi",
-        "English"
-      ],
-      "genres": "Drama, ComedyHindi,",
-      "platform": "Amazon"
-    },
-    {
-      "title": "Dayangaram",
-      "date": null,
-      "iso": null,
-      "kind": "Film",
-      "languages": [
-        "Hindi",
-        "Kannada",
-        "Malayalam",
-        "Tamil",
-        "Telugu"
-      ],
-      "genres": "Comedy, DramaHindi, Kannada, Malayalam, Tamil,",
-      "platform": "Netflix"
-    },
-    {
-      "title": "Dhumketu",
-      "date": null,
-      "iso": null,
-      "kind": "Film",
-      "languages": [
-        "Bengali"
-      ],
-      "genres": "Drama",
-      "platform": "ZEE5"
-    },
-    {
-      "title": "Gangs of Puri Season 2",
-      "date": null,
-      "iso": null,
-      "kind": "Series",
-      "languages": [
-        "Oriya"
-      ],
-      "genres": "Drama, Crime, Thriller",
-      "platform": "Other"
-    },
-    {
-      "title": "INVINCIBLE Season 4",
-      "date": null,
-      "iso": null,
-      "kind": "Series",
-      "languages": [
-        "English"
-      ],
-      "genres": "Animation, Sci-Fi & Fantasy, Action & Adventure, Drama",
-      "platform": "Amazon"
-    },
-    {
-      "title": "KJQ: King Jackie Queen",
-      "date": null,
-      "iso": null,
-      "kind": "Film",
-      "languages": [
-        "Telugu"
-      ],
-      "genres": "Action, Drama",
-      "platform": null
+      "genres": "Sci-Fi & Fantasy, Action & Adventure, Family"
     }
   ]
 }
