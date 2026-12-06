@@ -785,7 +785,7 @@ export function CinemasView({ cinemas }: { cinemas: CinemaData }) {
                   {f.cast && <div className="muted">Cast: {f.cast}</div>}
                   {f.note && <div>{f.note}</div>}
                   <div>
-                    <a href="https://in.bookmyshow.com/" target="_blank" rel="noreferrer">Find showtimes for “{f.title}” on BookMyShow</a>
+                    <a href={`https://www.google.com/search?q=${encodeURIComponent(`${f.title} showtimes near me`)}`} target="_blank" rel="noreferrer">Find US showtimes for “{f.title}”</a>
                   </div>
                 </li>
               ))}
