@@ -1,39 +1,94 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-08",
   "source": "Binged streaming-premiere-dates, Streaming Soon view (?mode=streaming-soon)",
   "items": [
     {
-      "title": "Only Murders in the Building Season 6",
-      "date": "08 Dec 2026",
-      "iso": "2026-12-08",
-      "kind": "Series",
-      "platform": "Jio Hotstar",
+      "title": "Bouma",
+      "date": "10 Dec 2026",
+      "iso": "2026-12-10",
+      "kind": "Film",
+      "platform": "Netflix",
+      "languages": [
+        "Malayalam"
+      ],
+      "genres": "Mystery, Thriller"
+    },
+    {
+      "title": "Aaram",
+      "date": "11 Dec 2026",
+      "iso": "2026-12-11",
+      "kind": "Film",
+      "platform": "Sony LIV",
+      "languages": [
+        "Malayalam"
+      ],
+      "genres": "Crime, Thriller, Drama"
+    },
+    {
+      "title": "Bad Day",
+      "date": "11 Dec 2026",
+      "iso": "2026-12-11",
+      "kind": "Film",
+      "platform": "Netflix",
       "languages": [
         "English"
       ],
-      "genres": "Comedy, Mystery, Crime"
+      "genres": "Comedy, Action"
     },
     {
-      "title": "Maxton Hall – The World Between Us Season 3",
-      "date": "09 Dec 2026",
-      "iso": "2026-12-09",
-      "kind": "Series",
-      "platform": "Amazon",
+      "title": "DNK",
+      "date": "11 Dec 2026",
+      "iso": "2026-12-11",
+      "kind": "Film",
+      "platform": "Netflix",
       "languages": [
-        "German"
+        "Telugu"
       ],
-      "genres": "Drama"
+      "genres": "Comedy, Crime"
     },
     {
-      "title": "Dr. Hassan",
+      "title": "Itllu Arjuna",
+      "date": "11 Dec 2026",
+      "iso": "2026-12-11",
+      "kind": "Film",
+      "platform": "Jio Hotstar",
+      "languages": [
+        "Telugu"
+      ],
+      "genres": "Action, Romance, Thriller"
+    },
+    {
+      "title": "Proxies",
+      "date": "11 Dec 2026",
+      "iso": "2026-12-11",
+      "kind": "Film",
+      "platform": "Netflix",
+      "languages": [
+        "Spanish"
+      ],
+      "genres": "Thriller"
+    },
+    {
+      "title": "Tantara",
       "date": "11 Dec 2026",
       "iso": "2026-12-11",
       "kind": "Series",
-      "platform": "Jio Hotstar",
+      "platform": "Netflix",
       "languages": [
-        "Hindi"
+        "Korean"
       ],
-      "genres": "Drama"
+      "genres": "Drama, War & Politics"
+    },
+    {
+      "title": "Tyson Fury vs. Anthony Joshua",
+      "date": "11 Dec 2026",
+      "iso": "2026-12-11",
+      "kind": "Film",
+      "platform": "Netflix",
+      "languages": [
+        "English"
+      ],
+      "genres": "Action"
     },
     {
       "title": "Chor Nikal Ke Bhaga 2",
@@ -68,6 +123,17 @@
         "English"
       ],
       "genres": "Sci-Fi & Fantasy, Action & Adventure, Family"
+    },
+    {
+      "title": "Neuromancer",
+      "date": "22 Jan 2027",
+      "iso": "2027-01-22",
+      "kind": "Series",
+      "platform": "Apple Tv Plus",
+      "languages": [
+        "English"
+      ],
+      "genres": "Sci-Fi & Fantasy, Mystery"
     }
   ]
 }

@@ -1,106 +1,79 @@
 {
-  "updated": "2026-12-05",
-  "note": "Releases for the 3 and 4 December 2026 weekend, from one article. Not a full list of films still playing; check a ticketing site for showtimes.",
+  "updated": "2026-12-08",
+  "note": "Releases for the 11 December 2026 weekend, from three articles dated 7 and 8 December 2026. Languages are as the articles state them (Main Na Raha Mera, Ganesh and Pyaade are listed together as Hindi). Not a full list of films still playing; check a ticketing site for showtimes.",
   "sources": [
     {
-      "name": "Hollywood Reporter India: In Cinemas This Week",
-      "url": "https://www.hollywoodreporterindia.com/features/insight/in-cinemas-this-week-maatrubhumi-may-war-rest-in-peace-eetha-train-and-more",
-      "note": "article dated 30 Nov 2026; languages and releases"
+      "name": "Hollywood Reporter India: In Theatres This Week (Mr. Bhaarath, Club Kid and more)",
+      "url": "https://www.hollywoodreporterindia.com/features/insight/in-theatres-this-week-mr-bhaarath-club-kid-and-more",
+      "note": "dated 07 Dec 2026; languages, release date, directors and cast"
     },
     {
-      "name": "Daily Jagran: 5 movies hitting Indian theatres on December 4",
-      "url": "https://www.thedailyjagran.com/entertainment/news/5-movies-hitting-indian-theatres-on-december-4-from-salman-khan-maatrubhumi-to-shraddha-kapoor-eetha-and-more-10338286",
-      "note": "directors and cast for some films"
+      "name": "Outlook India: New South OTT and Theatrical Releases This Week",
+      "url": "https://www.outlookindia.com/art-entertainment/south-cinema/new-south-ott-and-theatrical-releases-this-week-john-doe-aaram-mr-bhaarath-and-more",
+      "note": "dated 8 Dec 2026; release dates and directors (languages not stated, so not listed here)"
+    },
+    {
+      "name": "Pratidin Time: 5 New Hindi Movies and OTT Series Releasing This Week",
+      "url": "https://pratidintime.com/entertainment/5-new-hindi-movies-and-ott-series-releasing-this-week-dr-hassan-pyaade-and-more-12877668",
+      "note": "dated 08 Dec 2026; Hindi titles, release date, directors and cast"
     }
   ],
   "films": [
     {
-      "title": "Maatrubhumi: May War Rest in Peace",
-      "language": "Hindi",
-      "release": "04 Dec 2026",
-      "director": "Apoorva Lakhia",
-      "cast": "Salman Khan, Chitrangada Singh",
-      "note": "War drama based on the 2020 Galwan Valley clashes"
-    },
-    {
-      "title": "Eetha",
-      "language": "Hindi",
-      "release": "04 Dec 2026",
-      "director": "Laxman Utekar",
-      "cast": "Shraddha Kapoor, Randeep Hooda, Nana Patekar",
-      "note": "Period drama; Shraddha Kapoor plays Marathi folk artist Vithabai Narayangaonkar"
-    },
-    {
-      "title": "3 Monkeys",
-      "language": "Hindi",
-      "release": "04 Dec 2026",
-      "director": "Abbas Alibhai Burmawalla",
-      "cast": "Arjun Rampal, Vishal Jethwa, Priya Prakash Varrier",
-      "note": "Heist thriller"
-    },
-    {
-      "title": "Bokshi",
-      "language": "Multilingual",
-      "release": "04 Dec 2026",
-      "director": "Bhargav Saikia",
-      "cast": "",
-      "note": "Folk horror and debut feature; a teenager visits a prehistoric site with her history teacher"
-    },
-    {
-      "title": "Train",
+      "title": "Mr. Bhaarath",
       "language": "Tamil",
-      "release": "04 Dec 2026",
-      "director": "Mysskin",
-      "cast": "Vijay Sethupathi",
-      "note": "Hostage-rescue story on a moving train; Mysskin's return after six years"
+      "release": "11 Dec 2026",
+      "director": "Niranjan",
+      "cast": "Bhaarath Balraj, Samyuktha Viswanathan, Bala Saravanan, Nidhi Pradeep, R. Sundarrajan, Linga",
+      "note": "Romantic comedy presented by Lokesh Kanagaraj under G Squad with Passion Studios"
     },
     {
-      "title": "Makkal Kaavalan",
-      "language": "Tamil",
-      "release": "04 Dec 2026",
-      "director": "Santhosh Kumar",
-      "cast": "Manikandan",
-      "note": "Action thriller; Manikandan plays a police officer"
-    },
-    {
-      "title": "Hello Kadhal",
-      "language": "Tamil",
-      "release": "04 Dec 2026",
-      "director": "Nikhil Muraly",
-      "cast": "",
-      "note": "Romance comedy about three strangers"
-    },
-    {
-      "title": "Vrushakarma",
+      "title": "Idupu Kayitham",
       "language": "Telugu",
-      "release": "04 Dec 2026",
-      "director": "Karthik Varma Dandu",
-      "cast": "Naga Chaitanya, Meenakshi Chaudhary, Jayaram, Sparsh Shrivastava",
-      "note": "Mythological thriller with a supernatural threat"
+      "release": "11 Dec 2026",
+      "director": "Vamshi Reddy Dondapati",
+      "cast": "Priyadarshi, Naga Durga, Abhinav Gomatam, Mime Madhu, Bithiri Sathi",
+      "note": "Family drama about a couple in a Telangana village"
     },
     {
-      "title": "Alias Rukmini",
-      "language": "Telugu",
-      "release": "04 Dec 2026",
-      "director": "Murali Kanth Devasoth",
-      "cast": "Nithiin, Aafiya Sayed",
-      "note": "Stenographer who secretly writes books under a pen name"
+      "title": "Mr & Mrs Grey",
+      "language": "Hindi",
+      "release": "11 Dec 2026",
+      "director": "Ankur Pajni, Vishal Ranjan Mishra",
+      "cast": "Vivek Oberoi, Nithya Menen, Ashish Vidyarthi, Shreya Sharma",
+      "note": "Psychological thriller about a businessman whose affair and fraud threaten his marriage"
     },
     {
-      "title": "Mayan: Chapter 1",
+      "title": "Pinnale",
       "language": "Malayalam",
-      "release": "03 Dec 2026",
-      "director": "Jithin K. Jose",
-      "cast": "Jayasurya",
-      "note": "Mystery thriller; a police officer investigates a remote settlement"
+      "release": "11 Dec 2026",
+      "director": "",
+      "cast": "Shine Tom Chacko, Rahul Madhav, Spadikam George, Aneesh G. Menon, Sinoj Varghese",
+      "note": "Mystery thriller about a priest investigating thefts at a remote convent"
     },
     {
-      "title": "Many Many Happy Returns",
-      "language": "Malayalam",
-      "release": "04 Dec 2026",
-      "director": "Ahammed Khabeer",
-      "cast": "Kalidas Jayaram",
-      "note": "Romantic comedy"
+      "title": "Main Na Raha Mera",
+      "language": "Hindi",
+      "release": "11 Dec 2026",
+      "director": "Amit Kasaria",
+      "cast": "Adhyayan Suman, Divita Rai",
+      "note": ""
+    },
+    {
+      "title": "Ganesh: Dust to Stardust",
+      "language": "Hindi",
+      "release": "11 Dec 2026",
+      "director": "Ganesh Acharya",
+      "cast": "Shivanshu Soni, Aalok Shaw, Sukanya Kalan",
+      "note": ""
+    },
+    {
+      "title": "Pyaade",
+      "language": "Hindi",
+      "release": "11 Dec 2026",
+      "director": "Shekhar S Jha",
+      "cast": "Jimmy Shergill, Adhyayan Suman, Pranutan, Aanchal Verma",
+      "note": ""
     }
   ]
 }
