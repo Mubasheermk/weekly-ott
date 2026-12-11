@@ -3183,5 +3183,70 @@
     "platform": "Sony LIV"
    }
   ]
+ },
+ {
+  "date": "2026-12-11",
+  "entries": [
+   {
+    "rank": 1,
+    "title": "Tantara",
+    "release": "11 Dec 2026",
+    "platform": "Netflix"
+   },
+   {
+    "rank": 2,
+    "title": "Bouma",
+    "release": "10 Dec 2026",
+    "platform": "Netflix"
+   },
+   {
+    "rank": 3,
+    "title": "Nayyi Navelli",
+    "release": "Not listed",
+    "platform": "Not listed"
+   },
+   {
+    "rank": 4,
+    "title": "Prahaar: The Untold Story of Ujjwal Nikam",
+    "release": "11 Dec 2026",
+    "platform": "Netflix"
+   },
+   {
+    "rank": 5,
+    "title": "John Doe",
+    "release": "11 Dec 2026",
+    "platform": "Netflix"
+   },
+   {
+    "rank": 6,
+    "title": "Itllu Arjuna",
+    "release": "11 Dec 2026",
+    "platform": "Jio Hotstar"
+   },
+   {
+    "rank": 7,
+    "title": "Only Murders in the Building Season 6",
+    "release": "08 Dec 2026",
+    "platform": "Jio Hotstar"
+   },
+   {
+    "rank": 8,
+    "title": "How to Make a Killing",
+    "release": "11 Dec 2026",
+    "platform": "Zee5"
+   },
+   {
+    "rank": 9,
+    "title": "The Murder of JonBenét Ramsey",
+    "release": "10 Dec 2026",
+    "platform": "Netflix"
+   },
+   {
+    "rank": 10,
+    "title": "Maxton Hall – The World Between Us Season 3",
+    "release": "09 Dec 2026",
+    "platform": "Amazon"
+   }
+  ]
  }
 ]
