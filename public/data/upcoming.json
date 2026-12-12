@@ -1,95 +1,7 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-12",
   "source": "Binged streaming-premiere-dates, Streaming Soon view (?mode=streaming-soon)",
   "items": [
-    {
-      "title": "Bouma",
-      "date": "10 Dec 2026",
-      "iso": "2026-12-10",
-      "kind": "Film",
-      "platform": "Netflix",
-      "languages": [
-        "Malayalam"
-      ],
-      "genres": "Mystery, Thriller"
-    },
-    {
-      "title": "Aaram",
-      "date": "11 Dec 2026",
-      "iso": "2026-12-11",
-      "kind": "Film",
-      "platform": "Sony LIV",
-      "languages": [
-        "Malayalam"
-      ],
-      "genres": "Crime, Thriller, Drama"
-    },
-    {
-      "title": "Bad Day",
-      "date": "11 Dec 2026",
-      "iso": "2026-12-11",
-      "kind": "Film",
-      "platform": "Netflix",
-      "languages": [
-        "English"
-      ],
-      "genres": "Comedy, Action"
-    },
-    {
-      "title": "DNK",
-      "date": "11 Dec 2026",
-      "iso": "2026-12-11",
-      "kind": "Film",
-      "platform": "Netflix",
-      "languages": [
-        "Telugu"
-      ],
-      "genres": "Comedy, Crime"
-    },
-    {
-      "title": "Itllu Arjuna",
-      "date": "11 Dec 2026",
-      "iso": "2026-12-11",
-      "kind": "Film",
-      "platform": "Jio Hotstar",
-      "languages": [
-        "Telugu"
-      ],
-      "genres": "Action, Romance, Thriller"
-    },
-    {
-      "title": "Proxies",
-      "date": "11 Dec 2026",
-      "iso": "2026-12-11",
-      "kind": "Film",
-      "platform": "Netflix",
-      "languages": [
-        "Spanish"
-      ],
-      "genres": "Thriller"
-    },
-    {
-      "title": "Tantara",
-      "date": "11 Dec 2026",
-      "iso": "2026-12-11",
-      "kind": "Series",
-      "platform": "Netflix",
-      "languages": [
-        "Korean"
-      ],
-      "genres": "Drama, War & Politics"
-    },
-    {
-      "title": "Tyson Fury vs. Anthony Joshua",
-      "date": "11 Dec 2026",
-      "iso": "2026-12-11",
-      "kind": "Film",
-      "platform": "Netflix",
-      "languages": [
-        "English"
-      ],
-      "genres": "Action"
-    },
     {
       "title": "Chor Nikal Ke Bhaga 2",
       "date": "17 Dec 2026",
@@ -100,6 +12,29 @@
         "Hindi"
       ],
       "genres": "Action"
+    },
+    {
+      "title": "Ramayana: Rise of a Legend",
+      "date": "17 Dec 2026",
+      "iso": "2026-12-17",
+      "kind": "Film",
+      "platform": "Jio Hotstar",
+      "languages": [
+        "Hindi",
+        "Sanskrit"
+      ],
+      "genres": "Action, Adventure, Drama"
+    },
+    {
+      "title": "Sathyavan Savithiri",
+      "date": "18 Dec 2026",
+      "iso": "2026-12-18",
+      "kind": "Film",
+      "platform": "Zee5",
+      "languages": [
+        "Tamil"
+      ],
+      "genres": "Drama, Crime"
     },
     {
       "title": "Emily in Paris Season 6",
@@ -134,6 +69,171 @@
         "English"
       ],
       "genres": "Sci-Fi & Fantasy, Mystery"
+    },
+    {
+      "title": "AGS28",
+      "date": null,
+      "iso": null,
+      "kind": "Film",
+      "platform": "Netflix",
+      "languages": [
+        "Kannada",
+        "Malayalam",
+        "Tamil",
+        "Telugu",
+        "Hindi"
+      ],
+      "genres": "Action, Drama"
+    },
+    {
+      "title": "Alias Rukmini",
+      "date": null,
+      "iso": null,
+      "kind": "Film",
+      "platform": "Book My Show",
+      "languages": [
+        "Telugu"
+      ],
+      "genres": "Romance, Drama"
+    },
+    {
+      "title": "An Ordinary Man",
+      "date": null,
+      "iso": null,
+      "kind": "Film",
+      "platform": "Netflix",
+      "languages": [
+        "Tamil",
+        "Telugu",
+        "Kannada",
+        "Malayalam",
+        "Hindi"
+      ],
+      "genres": "Comedy, Drama"
+    },
+    {
+      "title": "Apsara",
+      "date": null,
+      "iso": null,
+      "kind": "Series",
+      "platform": "Aha Video",
+      "languages": [
+        "Tamil"
+      ],
+      "genres": "Drama"
+    },
+    {
+      "title": "Ayyapan",
+      "date": null,
+      "iso": null,
+      "kind": "Series",
+      "platform": "Zee5",
+      "languages": [],
+      "genres": "Animation"
+    },
+    {
+      "title": "Bitcoin Scam",
+      "date": null,
+      "iso": null,
+      "kind": "Series",
+      "platform": "Zee5",
+      "languages": [
+        "Kannada"
+      ],
+      "genres": "Crime"
+    },
+    {
+      "title": "Black Warrant Season 2",
+      "date": null,
+      "iso": null,
+      "kind": "Series",
+      "platform": "Netflix",
+      "languages": [
+        "Hindi"
+      ],
+      "genres": "Crime"
+    },
+    {
+      "title": "Call Me Bae Season 2",
+      "date": null,
+      "iso": null,
+      "kind": "Series",
+      "platform": "Amazon",
+      "languages": [
+        "Hindi",
+        "English"
+      ],
+      "genres": "Drama, Comedy"
+    },
+    {
+      "title": "Dayangaram",
+      "date": null,
+      "iso": null,
+      "kind": "Film",
+      "platform": "Netflix",
+      "languages": [
+        "Hindi",
+        "Kannada",
+        "Malayalam",
+        "Tamil",
+        "Telugu"
+      ],
+      "genres": "Comedy, Drama"
+    },
+    {
+      "title": "Dhumketu",
+      "date": null,
+      "iso": null,
+      "kind": "Film",
+      "platform": "Zee5",
+      "languages": [
+        "Bengali"
+      ],
+      "genres": "Drama"
+    },
+    {
+      "title": "Dr. Hassan",
+      "date": null,
+      "iso": null,
+      "kind": "Series",
+      "platform": "Jio Hotstar",
+      "languages": [
+        "Hindi"
+      ],
+      "genres": "Drama"
+    },
+    {
+      "title": "Gangs of Puri Season 2",
+      "date": null,
+      "iso": null,
+      "kind": "Series",
+      "platform": "Other",
+      "languages": [
+        "Oriya"
+      ],
+      "genres": "Drama, Crime, Thriller"
+    },
+    {
+      "title": "INVINCIBLE Season 4",
+      "date": null,
+      "iso": null,
+      "kind": "Series",
+      "platform": "Amazon",
+      "languages": [
+        "English"
+      ],
+      "genres": "Animation, Sci-Fi & Fantasy, Action & Adventure, Drama"
+    },
+    {
+      "title": "KJQ: King Jackie Queen",
+      "date": null,
+      "iso": null,
+      "kind": "Film",
+      "platform": "Book My Show",
+      "languages": [
+        "Telugu"
+      ],
+      "genres": "Action, Drama"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "sources": [
     {
       "name": "Ormax StreamView: The India OTT Watchlist, Jan-Jun 2026",
@@ -20,6 +20,16 @@
       "name": "Koimoi: Panchayat Season 5 OTT Verdict (debut-week viewership of 2026 web series), Dec 11, 2026",
       "url": "https://www.koimoi.com/television/panchayat-season-5-ott-verdict-becomes-most-viewed-show-of-2026-in-its-debut-week-but-fails-to-match-season-3s-debut-3-reasons-why/",
       "note": "Ormax StreamView data for the Dec 3-6, 2026 window and Netflix weekly reports. Article lists debut-week viewership without languages. Tied figures share a rank."
+    },
+    {
+      "name": "Netflix Tudum: Top 10 Movies in India, Nov 30 - Dec 6, 2026",
+      "url": "https://www.netflix.com/tudum/top10/india",
+      "note": "Official Netflix weekly ranking. The page gives rank only, with no viewership figures or languages."
+    },
+    {
+      "name": "MediaBrief: COTT Week 48'26, JioHotstar leads; Netflix tops films (Dec 12, 2026)",
+      "url": "https://mediabrief.com/cott-week-4826-jiohotstar-leads-netflix-tops-films/",
+      "note": "Chrome OTT unique-viewer data shared with MediaBrief. The article publishes the top three SVOD films and top three SVOD originals only; languages are as the article lists them."
     }
   ],
   "lists": [
@@ -166,6 +176,46 @@
         { "rank": 9, "title": "Ali Baba Aur 40 Bhoot", "language": "", "platform": "JioHotstar", "viewers": "3.5M" },
         { "rank": 10, "title": "Matka King", "language": "", "platform": "Prime Video", "viewers": "3.4M" },
         { "rank": 10, "title": "Musafir Cafe", "language": "", "platform": "Netflix", "viewers": "3.4M" }
+      ]
+    },
+    {
+      "id": "netflix-tudum-movies-dec-6-2026",
+      "title": "Netflix India top movies (Netflix Top 10)",
+      "period": "Nov 30 - Dec 6, 2026",
+      "source": "Netflix Tudum",
+      "rows": [
+        { "rank": 1, "title": "Scene", "language": "", "platform": "Netflix", "viewers": "" },
+        { "rank": 2, "title": "Drishyam: The Conclusion", "language": "", "platform": "Netflix", "viewers": "" },
+        { "rank": 3, "title": "Ādarsha Kutumbam House No: 47-AK47", "language": "", "platform": "Netflix", "viewers": "" },
+        { "rank": 4, "title": "Spider-Man: Brand New Day", "language": "", "platform": "Netflix", "viewers": "" },
+        { "rank": 5, "title": "Hanuman Ansh", "language": "", "platform": "Netflix", "viewers": "" },
+        { "rank": 6, "title": "418", "language": "", "platform": "Netflix", "viewers": "" },
+        { "rank": 7, "title": "Daayra", "language": "", "platform": "Netflix", "viewers": "" },
+        { "rank": 8, "title": "Ranabaali", "language": "", "platform": "Netflix", "viewers": "" },
+        { "rank": 9, "title": "Gajab Raat", "language": "", "platform": "Netflix", "viewers": "" },
+        { "rank": 10, "title": "Mission: Impossible - The Final Reckoning", "language": "", "platform": "Netflix", "viewers": "" }
+      ]
+    },
+    {
+      "id": "cott-w48-svod-films",
+      "title": "Top SVOD films, COTT Week 48",
+      "period": "COTT Week 48, 2026",
+      "source": "Chrome OTT (COTT) via MediaBrief",
+      "rows": [
+        { "rank": 1, "title": "Drishyam: The Conclusion", "language": "Hindi", "platform": "Netflix", "viewers": "13.37M" },
+        { "rank": 2, "title": "Spider-Man: Brand New Day", "language": "English, Hindi, Tamil, Telugu", "platform": "Netflix", "viewers": "10.58M" },
+        { "rank": 3, "title": "The Vvaan: Force of the Forrest", "language": "Hindi", "platform": "Amazon Prime Video", "viewers": "9.55M" }
+      ]
+    },
+    {
+      "id": "cott-w48-svod-originals",
+      "title": "Top SVOD originals, COTT Week 48",
+      "period": "COTT Week 48, 2026",
+      "source": "Chrome OTT (COTT) via MediaBrief",
+      "rows": [
+        { "rank": 1, "title": "Dhai Chaal", "language": "Bhojpuri, Hindi, Tamil, Telugu", "platform": "JioHotstar", "viewers": "12.65M" },
+        { "rank": 2, "title": "Panchayat Season 5", "language": "", "platform": "Amazon Prime Video", "viewers": "8.95M" },
+        { "rank": 3, "title": "Trinity", "language": "English, Hindi, Tamil, Telugu", "platform": "Netflix", "viewers": "8.42M" }
       ]
     }
   ]
