@@ -1,78 +1,105 @@
 {
-  "updated": "2026-12-08",
-  "note": "Releases for the 11 December 2026 weekend, from three articles dated 7 and 8 December 2026. Languages are as the articles state them (Main Na Raha Mera, Ganesh and Pyaade are listed together as Hindi). Not a full list of films still playing; check a ticketing site for showtimes.",
+  "updated": "2026-12-15",
+  "note": "Releases for the 18 December 2026 weekend, from two articles dated 14 December 2026. Languages and release dates are as the articles state them. Not a full list of films still playing; check a ticketing site for showtimes.",
   "sources": [
     {
-      "name": "Hollywood Reporter India: In Theatres This Week (Mr. Bhaarath, Club Kid and more)",
-      "url": "https://www.hollywoodreporterindia.com/features/insight/in-theatres-this-week-mr-bhaarath-club-kid-and-more",
-      "note": "dated 07 Dec 2026; languages, release date, directors and cast"
+      "name": "Daily Jagran: What To Watch In Theatres This Weekend (Doctor Doom, Dune 3 and more)",
+      "url": "https://www.thedailyjagran.com/entertainment/news/what-to-watch-in-theatres-this-weekend-robert-downey-jrs-doctor-doom-to-timothe-chalamets-dune-3-10339868",
+      "note": "dated 14 Dec 2026; languages, release dates, directors, cast and notes"
     },
     {
-      "name": "Outlook India: New South OTT and Theatrical Releases This Week",
-      "url": "https://www.outlookindia.com/art-entertainment/south-cinema/new-south-ott-and-theatrical-releases-this-week-john-doe-aaram-mr-bhaarath-and-more",
-      "note": "dated 8 Dec 2026; release dates and directors (languages not stated, so not listed here)"
-    },
-    {
-      "name": "Pratidin Time: 5 New Hindi Movies and OTT Series Releasing This Week",
-      "url": "https://pratidintime.com/entertainment/5-new-hindi-movies-and-ott-series-releasing-this-week-dr-hassan-pyaade-and-more-12877668",
-      "note": "dated 08 Dec 2026; Hindi titles, release date, directors and cast"
+      "name": "Hollywood Reporter India: What to Watch in Theatres This Week (Avengers Doomsday, Dune Part Three, Love Bite and more)",
+      "url": "https://www.hollywoodreporterindia.com/features/insight/what-to-watch-in-theatres-this-week-avengers-doomsday-dune-part-three-love-bite-and-more",
+      "note": "updated 14 Dec 2026; Love Bite and Pyaar, with directors, cast and notes"
     }
   ],
   "films": [
     {
-      "title": "Mr. Bhaarath",
+      "title": "Abeer",
+      "language": "Marathi",
+      "release": "18 Dec 2026",
+      "director": "Akash Vishnu Shinde",
+      "cast": "Payal Jadhav, Nikhil Chavan, Devika Daftardar, Avinash Narkar",
+      "note": "Family drama about a woman affected by colourism."
+    },
+    {
+      "title": "Columbus",
+      "language": "Marathi",
+      "release": "18 Dec 2026",
+      "director": "Ravindra Shivaji",
+      "cast": "Ankur Wadhave, Rohit Mane, Kiran Mane, Simran Khedkar",
+      "note": "Comedy-drama about a graduate whose height hurts his search for a teaching job."
+    },
+    {
+      "title": "606",
       "language": "Tamil",
-      "release": "11 Dec 2026",
-      "director": "Niranjan",
-      "cast": "Bhaarath Balraj, Samyuktha Viswanathan, Bala Saravanan, Nidhi Pradeep, R. Sundarrajan, Linga",
-      "note": "Romantic comedy presented by Lokesh Kanagaraj under G Squad with Passion Studios"
+      "release": "18 Dec 2026",
+      "director": "Sathish Sekar",
+      "cast": "Sri Deva, Vinupriya Senthilkumar, Shareen Fathima, Nagasiva Balamurugan",
+      "note": "Supernatural thriller about a father whose daughter is pulled into an unknown realm."
     },
     {
-      "title": "Idupu Kayitham",
+      "title": "Deluxe",
+      "language": "Tamil",
+      "release": "18 Dec 2026",
+      "director": "Nithish Bhaskaran",
+      "cast": "Rehaan Ahamed, Thirugun, Nandha Kumar, Ira Agarwal, Brana",
+      "note": "Drama about three relationships."
+    },
+    {
+      "title": "Navoria",
+      "language": "Tamil",
+      "release": "18 Dec 2026",
+      "director": "Chimbu Deven",
+      "cast": "Vemal, Ann Sheetal, Thambi Ramaiah, Bala Saravanan",
+      "note": "Fantasy adventure about travellers on a journey to a mountain and cave."
+    },
+    {
+      "title": "Love Bite",
+      "language": "Tamil",
+      "release": "18 Dec 2026",
+      "director": "Selvin Raj Xavier",
+      "cast": "Santhanam, Aparna Das, Anandraj, Motta Rajendran, VTV Ganesh, Redin Kingsley",
+      "note": "Horror-comedy with zombie elements."
+    },
+    {
+      "title": "Alcohol",
       "language": "Telugu",
-      "release": "11 Dec 2026",
-      "director": "Vamshi Reddy Dondapati",
-      "cast": "Priyadarshi, Naga Durga, Abhinav Gomatam, Mime Madhu, Bithiri Sathi",
-      "note": "Family drama about a couple in a Telangana village"
+      "release": "18 Dec 2026",
+      "director": "Meher Tej",
+      "cast": "Allari Naresh, Ruhani Sharma, Niharika NM, Satya, Harshavardhan, Girish Kulkarni",
+      "note": "Psychological thriller about a wealthy businessman who doesn't drink."
     },
     {
-      "title": "Mr & Mrs Grey",
-      "language": "Hindi",
-      "release": "11 Dec 2026",
-      "director": "Ankur Pajni, Vishal Ranjan Mishra",
-      "cast": "Vivek Oberoi, Nithya Menen, Ashish Vidyarthi, Shreya Sharma",
-      "note": "Psychological thriller about a businessman whose affair and fraud threaten his marriage"
-    },
-    {
-      "title": "Pinnale",
-      "language": "Malayalam",
-      "release": "11 Dec 2026",
+      "title": "Yadhbhavam Thadbhavathi",
+      "language": "Telugu",
+      "release": "18 Dec 2026",
       "director": "",
-      "cast": "Shine Tom Chacko, Rahul Madhav, Spadikam George, Aneesh G. Menon, Sinoj Varghese",
-      "note": "Mystery thriller about a priest investigating thefts at a remote convent"
-    },
-    {
-      "title": "Main Na Raha Mera",
-      "language": "Hindi",
-      "release": "11 Dec 2026",
-      "director": "Amit Kasaria",
-      "cast": "Adhyayan Suman, Divita Rai",
+      "cast": "",
       "note": ""
     },
     {
-      "title": "Ganesh: Dust to Stardust",
-      "language": "Hindi",
-      "release": "11 Dec 2026",
-      "director": "Ganesh Acharya",
-      "cast": "Shivanshu Soni, Aalok Shaw, Sukanya Kalan",
+      "title": "Pyaar",
+      "language": "Kannada",
+      "release": "18 Dec 2026",
+      "director": "S Suprith",
+      "cast": "V Ravichandran, Rishvin Nagaraja, Rashika Shetty, Achyuth Kumar, Srinivasa Murthy",
+      "note": "Romantic family drama."
+    },
+    {
+      "title": "Navu Tumba Olleyavaru",
+      "language": "Kannada",
+      "release": "18 Dec 2026",
+      "director": "",
+      "cast": "",
       "note": ""
     },
     {
-      "title": "Pyaade",
-      "language": "Hindi",
-      "release": "11 Dec 2026",
-      "director": "Shekhar S Jha",
-      "cast": "Jimmy Shergill, Adhyayan Suman, Pranutan, Aanchal Verma",
+      "title": "Kumara",
+      "language": "Kannada",
+      "release": "18 Dec 2026",
+      "director": "",
+      "cast": "",
       "note": ""
     }
   ]
