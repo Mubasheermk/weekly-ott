@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-19",
   "sources": [
     {
       "name": "Ormax StreamView: The India OTT Watchlist, Jan-Jun 2026",
@@ -30,6 +30,11 @@
       "name": "MediaBrief: COTT Week 48'26, JioHotstar leads; Netflix tops films (Dec 12, 2026)",
       "url": "https://mediabrief.com/cott-week-4826-jiohotstar-leads-netflix-tops-films/",
       "note": "Chrome OTT unique-viewer data shared with MediaBrief. The article publishes the top three SVOD films and top three SVOD originals only; languages are as the article lists them."
+    },
+    {
+      "name": "Koimoi: Top 10 Most-Viewed Post-Theatrical South Indian Films Of 2026 On Netflix (Dec 17, 2026)",
+      "url": "https://www.koimoi.com/television/scene-ott-verdict-week-2-suriya-is-the-most-viewed-south-indian-actor-of-2026-on-netflix-with-two-films-claiming-top-2-spots/",
+      "note": "Netflix viewership in millions as the article gives it, with Netflix data to Dec 13, 2026. Language is not stated per row."
     }
   ],
   "lists": [
@@ -216,6 +221,42 @@
         { "rank": 1, "title": "Dhai Chaal", "language": "Bhojpuri, Hindi, Tamil, Telugu", "platform": "JioHotstar", "viewers": "12.65M" },
         { "rank": 2, "title": "Panchayat Season 5", "language": "", "platform": "Amazon Prime Video", "viewers": "8.95M" },
         { "rank": 3, "title": "Trinity", "language": "English, Hindi, Tamil, Telugu", "platform": "Netflix", "viewers": "8.42M" }
+      ]
+    },
+    {
+      "id": "south-films-netflix-2026",
+      "title": "Most-viewed post-theatrical South Indian films on Netflix",
+      "period": "2026 to date (Netflix data to Dec 13, 2026)",
+      "source": "Koimoi (Dec 17, 2026)",
+      "rows": [
+        { "rank": 1, "title": "Vishwanath & Sons", "language": "", "platform": "Netflix", "viewers": "14.6M" },
+        { "rank": 2, "title": "Scene", "language": "", "platform": "Netflix", "viewers": "10.6M" },
+        { "rank": 3, "title": "Blast", "language": "", "platform": "Netflix", "viewers": "8.6M" },
+        { "rank": 4, "title": "Irumudi", "language": "", "platform": "Netflix", "viewers": "7.9M" },
+        { "rank": 5, "title": "Modharatri", "language": "", "platform": "Netflix", "viewers": "5.8M" },
+        { "rank": 6, "title": "AK 47 | Gatta Kushthi", "language": "", "platform": "Netflix", "viewers": "5.7M" },
+        { "rank": 7, "title": "Ranabaali", "language": "", "platform": "Netflix", "viewers": "5.1M" },
+        { "rank": 8, "title": "Baththa", "language": "", "platform": "Netflix", "viewers": "4.8M" },
+        { "rank": 9, "title": "Youth", "language": "", "platform": "Netflix", "viewers": "4.5M" },
+        { "rank": 10, "title": "Ustaad Bhagat Singh", "language": "", "platform": "Netflix", "viewers": "4.4M" }
+      ]
+    },
+    {
+      "id": "netflix-tudum-movies-dec-13-2026",
+      "title": "Netflix India top movies (Netflix Top 10)",
+      "period": "Dec 7 - Dec 13, 2026",
+      "source": "Netflix Tudum",
+      "rows": [
+        { "rank": 1, "title": "Scene", "language": "", "platform": "Netflix", "viewers": "" },
+        { "rank": 2, "title": "Prahaar - The Nikam Story", "language": "", "platform": "Netflix", "viewers": "" },
+        { "rank": 3, "title": "John Doe", "language": "", "platform": "Netflix", "viewers": "" },
+        { "rank": 4, "title": "Drishyam: The Conclusion", "language": "", "platform": "Netflix", "viewers": "" },
+        { "rank": 5, "title": "Ādarsha Kutumbam House No: 47-AK47", "language": "", "platform": "Netflix", "viewers": "" },
+        { "rank": 6, "title": "DNK", "language": "", "platform": "Netflix", "viewers": "" },
+        { "rank": 7, "title": "Bouma", "language": "", "platform": "Netflix", "viewers": "" },
+        { "rank": 8, "title": "Spider-Man: Brand New Day", "language": "", "platform": "Netflix", "viewers": "" },
+        { "rank": 9, "title": "Mission: Impossible - The Final Reckoning", "language": "", "platform": "Netflix", "viewers": "" },
+        { "rank": 10, "title": "Hanuman Ansh", "language": "", "platform": "Netflix", "viewers": "" }
       ]
     }
   ]
