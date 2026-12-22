@@ -1,106 +1,130 @@
 {
-  "updated": "2026-12-15",
-  "note": "Releases for the 18 December 2026 weekend, from two articles dated 14 December 2026. Languages and release dates are as the articles state them. Not a full list of films still playing; check a ticketing site for showtimes.",
+  "updated": "2026-12-22",
+  "note": "Releases for the 24-25 December 2026 Christmas weekend, from two articles dated 21 December 2026. Languages and release dates are as the articles state them (the articles give day and month only; the year is 2026). Not a full list of films still playing; check a ticketing site for showtimes.",
   "sources": [
     {
-      "name": "Daily Jagran: What To Watch In Theatres This Weekend (Doctor Doom, Dune 3 and more)",
-      "url": "https://www.thedailyjagran.com/entertainment/news/what-to-watch-in-theatres-this-weekend-robert-downey-jrs-doctor-doom-to-timothe-chalamets-dune-3-10339868",
-      "note": "dated 14 Dec 2026; languages, release dates, directors, cast and notes"
+      "name": "Hollywood Reporter India: What to Watch in Theatres This Week (King, Athimanoharam, Irandu Vaanam and more)",
+      "url": "https://www.hollywoodreporterindia.com/features/insight/what-to-watch-in-theatres-this-week-king-athimanoharam-irandu-vaanam-and-more",
+      "note": "dated 21 Dec 2026; King, Dada, Reality, Athimanoharam, Anna from Mexico, Moonwalk, Irandu Vaanam, Thagappan"
     },
     {
-      "name": "Hollywood Reporter India: What to Watch in Theatres This Week (Avengers Doomsday, Dune Part Three, Love Bite and more)",
-      "url": "https://www.hollywoodreporterindia.com/features/insight/what-to-watch-in-theatres-this-week-avengers-doomsday-dune-part-three-love-bite-and-more",
-      "note": "updated 14 Dec 2026; Love Bite and Pyaar, with directors, cast and notes"
+      "name": "ETV Bharat: Theatrical Releases This Week (King, Moonwalk, Athimanoharam, Irandu Vaanam, Reality and more)",
+      "url": "https://www.etvbharat.com/en/entertainment/theatrical-releases-this-week-king-moonwalk-athimanoharam-irandu-vaanam-reality-and-more-films-to-watch-enn26122103522",
+      "note": "dated 21 Dec 2026; Coimbatore Mappillaii, Paripadi, Bike Ambulance Dada, Familywala, Mannavan, Hun Ane Anand, plus films also in the Hollywood Reporter India list"
     }
   ],
   "films": [
     {
-      "title": "Abeer",
-      "language": "Marathi",
-      "release": "18 Dec 2026",
-      "director": "Akash Vishnu Shinde",
-      "cast": "Payal Jadhav, Nikhil Chavan, Devika Daftardar, Avinash Narkar",
-      "note": "Family drama about a woman affected by colourism."
+      "title": "King",
+      "language": "Hindi",
+      "release": "24 Dec 2026",
+      "director": "Siddharth Anand",
+      "cast": "Shah Rukh Khan, Suhana Khan, Deepika Padukone, Abhishek Bachchan, Anil Kapoor, Jackie Shroff, Rani Mukerji, Jaideep Ahlawat, Arshad Warsi",
+      "note": "Action thriller; Shah Rukh Khan plays a trained assassin, and Suhana Khan makes her feature debut."
     },
     {
-      "title": "Columbus",
-      "language": "Marathi",
-      "release": "18 Dec 2026",
-      "director": "Ravindra Shivaji",
-      "cast": "Ankur Wadhave, Rohit Mane, Kiran Mane, Simran Khedkar",
-      "note": "Comedy-drama about a graduate whose height hurts his search for a teaching job."
-    },
-    {
-      "title": "606",
-      "language": "Tamil",
-      "release": "18 Dec 2026",
-      "director": "Sathish Sekar",
-      "cast": "Sri Deva, Vinupriya Senthilkumar, Shareen Fathima, Nagasiva Balamurugan",
-      "note": "Supernatural thriller about a father whose daughter is pulled into an unknown realm."
-    },
-    {
-      "title": "Deluxe",
-      "language": "Tamil",
-      "release": "18 Dec 2026",
-      "director": "Nithish Bhaskaran",
-      "cast": "Rehaan Ahamed, Thirugun, Nandha Kumar, Ira Agarwal, Brana",
-      "note": "Drama about three relationships."
-    },
-    {
-      "title": "Navoria",
-      "language": "Tamil",
-      "release": "18 Dec 2026",
-      "director": "Chimbu Deven",
-      "cast": "Vemal, Ann Sheetal, Thambi Ramaiah, Bala Saravanan",
-      "note": "Fantasy adventure about travellers on a journey to a mountain and cave."
-    },
-    {
-      "title": "Love Bite",
-      "language": "Tamil",
-      "release": "18 Dec 2026",
-      "director": "Selvin Raj Xavier",
-      "cast": "Santhanam, Aparna Das, Anandraj, Motta Rajendran, VTV Ganesh, Redin Kingsley",
-      "note": "Horror-comedy with zombie elements."
-    },
-    {
-      "title": "Alcohol",
+      "title": "Dada",
       "language": "Telugu",
-      "release": "18 Dec 2026",
-      "director": "Meher Tej",
-      "cast": "Allari Naresh, Ruhani Sharma, Niharika NM, Satya, Harshavardhan, Girish Kulkarni",
-      "note": "Psychological thriller about a wealthy businessman who doesn't drink."
+      "release": "24 Dec 2026",
+      "director": "Gopichand Malineni",
+      "cast": "Nandamuri Balakrishna, Manchu Manoj, Kajal Aggarwal, Samuthirakani, R. Sarathkumar, Abhimanyu Singh, Upendra Limaye",
+      "note": "Action drama set in 1980s Bombay."
     },
     {
-      "title": "Yadhbhavam Thadbhavathi",
+      "title": "Reality",
       "language": "Telugu",
-      "release": "18 Dec 2026",
-      "director": "",
-      "cast": "",
-      "note": ""
+      "release": "25 Dec 2026",
+      "director": "Kiran Abbavaram",
+      "cast": "Kiran Abbavaram, Devika Bhat, Sai Kumar, R. Sarathkumar, Rohini",
+      "note": "Family drama about a young man facing financial pressure."
     },
     {
-      "title": "Pyaar",
-      "language": "Kannada",
-      "release": "18 Dec 2026",
-      "director": "S Suprith",
-      "cast": "V Ravichandran, Rishvin Nagaraja, Rashika Shetty, Achyuth Kumar, Srinivasa Murthy",
-      "note": "Romantic family drama."
+      "title": "Athimanoharam",
+      "language": "Malayalam",
+      "release": "24 Dec 2026",
+      "director": "Tharun Moorthy",
+      "cast": "Mohanlal, Meera Jasmine",
+      "note": "Police procedural \"arriving this Christmas.\""
     },
     {
-      "title": "Navu Tumba Olleyavaru",
+      "title": "Anna from Mexico",
       "language": "Kannada",
-      "release": "18 Dec 2026",
-      "director": "",
-      "cast": "",
-      "note": ""
+      "release": "24 Dec 2026",
+      "director": "Shankar Guru",
+      "cast": "Dhananjaya, Reeshma Nanaiah, Umashree, Rangayana Raghu, Sadhu Kokila",
+      "note": "Gangster settled in Mexico is drawn back home."
     },
     {
-      "title": "Kumara",
-      "language": "Kannada",
-      "release": "18 Dec 2026",
+      "title": "Moonwalk",
+      "language": "Tamil",
+      "release": "24 Dec 2026",
+      "director": "Manoj Nirmala Sreedharan",
+      "cast": "Prabhu Deva, Yogi Babu, Aju Varghese, Arjun Ashokan",
+      "note": "Musical family comedy; A.R. Rahman composes the music and makes his acting debut."
+    },
+    {
+      "title": "Irandu Vaanam",
+      "language": "Tamil",
+      "release": "25 Dec 2026",
+      "director": "Ram Kumar",
+      "cast": "Mamitha Baiju, Vishnu Vishal",
+      "note": "Romantic fantasy spanning 2017 and 2022, connected by a vintage radio phone."
+    },
+    {
+      "title": "Thagappan",
+      "language": "Tamil",
+      "release": "24 Dec 2026",
+      "director": "Ra Venkat",
+      "cast": "Jiiva, Rajisha Vijayan, Lakshmy Ramakrishnan, Gajaraj",
+      "note": "Family drama about a father reconnecting with his young son."
+    },
+    {
+      "title": "Coimbatore Mappillaii",
+      "language": "Tamil",
+      "release": "24 Dec 2026",
+      "director": "Kishore Rajkumar",
+      "cast": "Anna Ben, Kishore Rajkumar, KS Ravikumar, Ponvannan, Viji Chandrasekhar, Vinodhini Vaidyanathan",
+      "note": "Romantic comedy; directed by and starring Kishore Rajkumar."
+    },
+    {
+      "title": "Paripadi",
+      "language": "Malayalam",
+      "release": "24 Dec 2026",
       "director": "",
-      "cast": "",
-      "note": ""
+      "cast": "Joju George, Saiju Kurup, Vineeth Thattil, Parvathy Ayyapadas, Jaya Kurup",
+      "note": "Set in Thrissur and Chalakudy."
+    },
+    {
+      "title": "Bike Ambulance Dada",
+      "language": "Bengali",
+      "release": "24 Dec 2026",
+      "director": "",
+      "cast": "Dev Adhikari, Rukmini Maitra, Kharaj Mukherjee, Priyanka Sarkar",
+      "note": "Based on a true story."
+    },
+    {
+      "title": "Familywala",
+      "language": "Bengali",
+      "release": "24 Dec 2026",
+      "director": "",
+      "cast": "Shiboprosad Mukherjee, Swastika Mukherjee, Sudipta Chakraborty, Anindita Bose, Anashua Majumdar",
+      "note": "Drama about a \"rental family\" agency."
+    },
+    {
+      "title": "Mannavan",
+      "language": "Tamil",
+      "release": "25 Dec 2026",
+      "director": "",
+      "cast": "Veera Radchakan, Priya Nancy",
+      "note": "Rural romantic comedy-drama."
+    },
+    {
+      "title": "Hun Ane Anand",
+      "language": "Gujarati",
+      "release": "25 Dec 2026",
+      "director": "",
+      "cast": "Monaal Gajjar, Gaurav Paswala, Hemang Dave, Khushbu Trivedi, Riddhi Shukla, Dharmesh Vyas",
+      "note": "Romantic drama."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-22",
   "sources": [
     {
       "name": "Ormax StreamView: The India OTT Watchlist, Jan-Jun 2026",
@@ -35,6 +35,11 @@
       "name": "Koimoi: Top 10 Most-Viewed Post-Theatrical South Indian Films Of 2026 On Netflix (Dec 17, 2026)",
       "url": "https://www.koimoi.com/television/scene-ott-verdict-week-2-suriya-is-the-most-viewed-south-indian-actor-of-2026-on-netflix-with-two-films-claiming-top-2-spots/",
       "note": "Netflix viewership in millions as the article gives it, with Netflix data to Dec 13, 2026. Language is not stated per row."
+    },
+    {
+      "name": "MediaBrief: COTT Week 49'26, Prime Video overtakes Netflix (Dec 16, 2026)",
+      "url": "https://mediabrief.com/cott-week-4926-prime-video-overtakes-netflix/",
+      "note": "Chrome OTT unique-viewer data shared with MediaBrief. Top three SVOD films and top three SVOD originals; languages as the article lists them."
     }
   ],
   "lists": [
@@ -257,6 +262,28 @@
         { "rank": 8, "title": "Spider-Man: Brand New Day", "language": "", "platform": "Netflix", "viewers": "" },
         { "rank": 9, "title": "Mission: Impossible - The Final Reckoning", "language": "", "platform": "Netflix", "viewers": "" },
         { "rank": 10, "title": "Hanuman Ansh", "language": "", "platform": "Netflix", "viewers": "" }
+      ]
+    },
+    {
+      "id": "cott-w49-svod-films",
+      "title": "Top SVOD films, COTT Week 49",
+      "period": "COTT Week 49, 2026",
+      "source": "Chrome OTT (COTT) via MediaBrief",
+      "rows": [
+        { "rank": 1, "title": "Scene", "language": "Hindi, Kannada, Malayalam, Tamil, Telugu", "platform": "Netflix", "viewers": "13.36M" },
+        { "rank": 2, "title": "Mookuthi Amman 2", "language": "Hindi, Kannada, Malayalam, Tamil, Telugu", "platform": "JioHotstar", "viewers": "9.20M" },
+        { "rank": 3, "title": "Hanuman Ansh", "language": "Hindi", "platform": "Sony Liv", "viewers": "8.94M" }
+      ]
+    },
+    {
+      "id": "cott-w49-svod-originals",
+      "title": "Top SVOD originals, COTT Week 49",
+      "period": "COTT Week 49, 2026",
+      "source": "Chrome OTT (COTT) via MediaBrief",
+      "rows": [
+        { "rank": 1, "title": "Panchayat Season 5", "language": "Hindi", "platform": "Prime Video", "viewers": "16.06M" },
+        { "rank": 2, "title": "Koffee with Karan Season 9", "language": "", "platform": "JioHotstar", "viewers": "9.60M" },
+        { "rank": 3, "title": "O Saathi Re", "language": "English, Hindi, Tamil, Telugu", "platform": "Netflix", "viewers": "9.14M" }
       ]
     }
   ]
