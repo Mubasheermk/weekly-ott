@@ -429,7 +429,74 @@
     ],
     "gandhari": [
       "Hindi"
+    ],
+    "koreankanakaraju": [
+      "Telugu",
+      "Hindi",
+      "Tamil",
+      "Kannada",
+      "Malayalam"
+    ],
+    "unmadham": [
+      "Malayalam",
+      "Tamil",
+      "Telugu",
+      "Hindi",
+      "Kannada"
+    ],
+    "thewhisperman": [
+      "English",
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "inobody": [
+      "Malayalam",
+      "Hindi",
+      "Tamil",
+      "Telugu",
+      "Kannada"
+    ],
+    "facingelchapo": [
+      "Spanish",
+      "English",
+      "Hindi"
+    ],
+    "pyaarpremakalyanam": [
+      "Tamil",
+      "Telugu",
+      "English",
+      "Hindi",
+      "Malayalam",
+      "Kannada"
+    ],
+    "kattalan": [
+      "Malayalam",
+      "Tamil",
+      "Kannada"
+    ],
+    "thedevilwearsprada2": [
+      "English",
+      "Hindi"
+    ],
+    "ekdin": [
+      "Hindi",
+      "Tamil",
+      "Telugu"
+    ],
+    "peddi": [
+      "Telugu",
+      "Tamil",
+      "Kannada",
+      "Malayalam"
+    ],
+    "singgeetham": [
+      "Telugu",
+      "Tamil",
+      "Malayalam",
+      "Hindi",
+      "Kannada"
     ]
   },
-  "updated": "2026-12-20"
+  "updated": "2026-12-22"
 }
